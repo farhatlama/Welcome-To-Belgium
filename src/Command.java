@@ -5,7 +5,7 @@ public class Command {
     //so we have the word itself which is the command, and the target which is what
     //to do it on
     //so: GO NORTH, TAKE passport
-    //but not alll of the command need target (like help) so it can be null
+    //but not all of the command need target (like help) so it can be null
 
 
     public Command(CommandWord word, String target) {
