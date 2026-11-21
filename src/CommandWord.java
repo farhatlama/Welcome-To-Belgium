@@ -1,10 +1,10 @@
-public enum CommandWord {
+public enum CommandWord { //list of commands the game understands
     GO, LOOK, TAKE, DROP, INVENTORY, HELP, QUIT, UNKNOWN;
 
-
+    //static , belongs to the enum, gives back one of the eight values (commandword), input is string s
     public static CommandWord fromString(String s) {
-        for (CommandWord word : CommandWord.values()) {
-            if (word.name().equalsIgnoreCase(s)) { //going over the values in the enum and checking if they match the input
+        for (CommandWord word : CommandWord.values()) { //going over the values in the enum and checking if they match the input
+            if (word.name().equalsIgnoreCase(s)) { //doing .name changes the enum value to a string, then we compare the input to that
                 return word; //if they match, return the word
             }
 
