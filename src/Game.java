@@ -1,51 +1,7 @@
-
-/*public class Game1 {
-    private static final int MAX_MOVES = 50;
-    private static final int MOVE_ENERGY =5; //energy lost per move
-    Player player;
-    CommandParser parser;
-    Location goal;
-    int moves; //nb of moves so far
-    boolean running;
-    Command target;
-
-    public Game() {
-        Location current = player.getLocation();
-        Location next = ExitRoom();
-        System.out.println("Current location: " + current);
-        System.out.println(current.describe());
-        moves =+ moves;
-        System.out.println("Current moves: " + moves);
-
-    }
-      private Location ExitRoom(){
-          Location current = player.getLocation();
-
-          if (current.getExit(String.valueOf(target)) != null){
-              return player.setLocation(current.getExit(String.valueOf(target));
-              return player.changeEnergy(-MOVE_ENERGY);
-
-        }
-          return null;
-    }
-
-    private boolean CheckEnd(){
-        if (Location current.equals(goal) || energy.equals(MIN_Energy) || moves.equals(MAX_MOVES){
-            return true;
-        }
-        return false;
-
-    }
-
-}
-*/
-//ignore this, I will fix it
-
-
 import java.util.Scanner;
 
 public class Game{
-    private static final int MAX_MOVES = 50;
+    private static final int MAX_MOVES = 10; //put it as 10 for now since the game is in a very basic version
     private static final int MOV_ENERGY = 5;
 
     private Player player;
@@ -61,8 +17,8 @@ public class Game{
         parser = new CommandParser();
     }
     private Location createWorld(){ //to create the world, we need to make the rooms, connect them, put items, set goal and return the start
-        Location airport = new Location("Airport", "You just landed in the Brussel's airport.");
-        Location station = new Location("Train Station", "Trains to Etterbek leaves from here");
+        Location airport = new Location("Airport", "You just landed in Brussels airport.");
+        Location station = new Location("Train Station", "Trains to Etterbeek leave from here");
         Location campus = new Location("Campus", "Your first class is about to start.");
 
         airport.addExit("north", station);
@@ -77,6 +33,7 @@ public class Game{
         return airport; //since airport is the starting location
     }
     private void handle(Command command){
+        boolean counted = false;
         switch(command.getWord()){ //need to put what happens for each case in the CommandWord enum
             case QUIT -> {
                 running = false;
@@ -92,18 +49,21 @@ public class Game{
                     Location next = player.getLocation().getExit(command.getTarget());
                     if (next == null){
                         System.out.println("That path is closed");
+                        counted = true;
                     }
                     else{
                         player.setLocation(next);
                         player.changeEnergy(-MOV_ENERGY);
                         System.out.println(next.describe());
-                        //maybe I should also include the amount of energy and moves left, or find a different way/place to display it
+                        counted = true;
                     }
                 }
             }
             case HELP -> {
                 System.out.println("Help");
                 System.out.println("The goal is to get to your first class before you're out of energy, moves, or money");
+                System.out.println("Going, taking and dropping each cost one move, even at a failed attempt.");
+                System.out.println("Walking to places also tires you, making you lose " + MOV_ENERGY + " energy");
                 System.out.println("Commands:");
                 System.out.println("go <direction>          direction options: north, east, south, and west. use this command to go in that direction");
                 System.out.println("take <item>             pick up an item and add it to your inventory");
@@ -127,10 +87,12 @@ public class Game{
                     Item item = player.getLocation().removeItem(command.getTarget());
                     if (item == null){
                         System.out.println("There is no " + command.getTarget() + " here");
+                        counted = true;
                     }
                     else{
                         player.getInventory().add(item);
                         System.out.println(item.getName() + " was added to your inventory");
+                        counted = true;
                     }
                 }
             }
@@ -142,10 +104,12 @@ public class Game{
                     Item item = player.getInventory().remove(command.getTarget());
                     if (item == null){
                         System.out.println("There is no " + command.getTarget() + " in your inventory");
+                        counted = true;
                     }
                     else{
                         player.getLocation().addItem(item);
                         System.out.println(item.getName() + " was removed from your inventory");
+                        counted = true;
                     }
                 }
             }
@@ -154,6 +118,12 @@ public class Game{
             }
 
         }
+        if (counted){
+            moves++;
+            System.out.println("Money: " + player.getMoney());
+            System.out.println("Energy: " + player.getEnergy());
+            System.out.println("Moves: " + moves + "/" + MAX_MOVES);
+        }
     }
     public void play(){
         Scanner scanner = new Scanner(System.in);
@@ -161,7 +131,7 @@ public class Game{
         System.out.println(player.getLocation().describe());
 
         while(running){
-            System.out.print(" > ");
+            System.out.print("> ");
             String command = scanner.nextLine();
             Command cmd = parser.parse(command);
             handle(cmd);
@@ -170,9 +140,35 @@ public class Game{
     }
 
     private void checkEnd(){
+        if (!running){
+            System.out.println("Thank you for playing the game");
+            return;
+        }
 
+        if (player.getLocation().equals(goal)){
+                System.out.println("Congratulations! You got to your class!");
+                System.out.println("Thank you for playing the game.");
+                System.out.println("and, Welcome to Belgium!");
+                running = false;
+            }
+        else if (player.getEnergy() <= 0){
+                System.out.println("You are exhausted and cannot continue the adventure");
+                System.out.println("You decide to go back home...at least you gave Belgium a try");
+                running = false;
+             }
+        else if(player.getMoney() <= 0){
+                System.out.println("You are out of money, you are too broke to continue");
+                System.out.println("You decide to go back home...at least you gave Belgium a try");
+                running = false;
+            }
+        else if(moves >= MAX_MOVES){
+                System.out.println("You ran out of time, class has already started");
+                System.out.println("You decide to go back home...at least you gave Belgium a try");
+                running = false;
+            }
+        }
     }
-}
+
 
 
 
