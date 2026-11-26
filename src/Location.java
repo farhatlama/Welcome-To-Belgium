@@ -1,12 +1,9 @@
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Location {
     private String name;
     private String description;
-    private Map<String, Location> exits = new HashMap<>();
+    private Map<String, Exit> exits = new HashMap<>();
     private List<Item> items = new ArrayList<>();
 
     public Location(String name, String description) {
@@ -17,10 +14,14 @@ public class Location {
     public String getName() { return name; }
 
     public void addExit(String dir, Location loc) {
-        exits.put(dir.toLowerCase(), loc);
+        addExit(dir, loc, null);
     }
 
-    public Location getExit(String dir) {
+    public void addExit(String dir, Location loc, String requiredItem) {
+        exits.put(dir.toLowerCase(), new Exit(loc, requiredItem));
+    }
+
+    public Exit getExit(String dir) {
         return exits.get(dir.toLowerCase());
     }
 

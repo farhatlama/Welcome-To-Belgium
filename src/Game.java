@@ -23,7 +23,7 @@ public class Game{
 
         airport.addExit("north", station);
         station.addExit("south", airport);
-        station.addExit("east", campus);
+        station.addExit("east", campus, "Ticket");
         campus.addExit("west", station);
 
         airport.addItem(new Item("Passport", "Your passport."));
@@ -46,12 +46,17 @@ public class Game{
                     System.out.println("You must enter a target, go where?");
                 }
                 else{
-                    Location next = player.getLocation().getExit(command.getTarget());
-                    if (next == null){
+                    Exit exit = player.getLocation().getExit(command.getTarget());
+                    if (exit == null){
                         System.out.println("That path is closed");
                         counted = true;
                     }
+                    else if(!exit.canPass(player)){
+                        System.out.println("You need a " + exit.getRequiredItem() + " to go that way");
+                        counted = true;
+                    }
                     else{
+                        Location next = exit.getDestination();
                         player.setLocation(next);
                         player.changeEnergy(-MOV_ENERGY);
                         System.out.println(next.describe());
