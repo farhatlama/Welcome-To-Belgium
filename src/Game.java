@@ -60,7 +60,7 @@ public class Game{
         player = new Player(start);
         parser = new CommandParser();
     }
-    public Location createWorld(){ //to create the world, we need to make the rooms, connect them, put items, set goal and return the start
+    private Location createWorld(){ //to create the world, we need to make the rooms, connect them, put items, set goal and return the start
         Location airport = new Location("Airport", "You just landed in the Brussel's airport.");
         Location station = new Location("Train Station", "Trains to Etterbek leaves from here");
         Location campus = new Location("Campus", "Your first class is about to start.");
@@ -76,17 +76,83 @@ public class Game{
         goal = campus;
         return airport; //since airport is the starting location
     }
-    public void handle(Command command){
-        switch(command.getWord()){
+    private void handle(Command command){
+        switch(command.getWord()){ //need to put what happens for each case in the CommandWord enum
             case QUIT -> {
                 running = false;
             }
             case UNKNOWN ->{
                 System.out.println("Unknown command");
             }
+            case GO -> {
+                if (!command.hasTarget()){
+                    System.out.println("You must enter a target, go where?");
+                }
+                else{
+                    Location next = player.getLocation().getExit(command.getTarget());
+                    if (next == null){
+                        System.out.println("That path is closed");
+                    }
+                    else{
+                        player.setLocation(next);
+                        player.changeEnergy(-MOV_ENERGY);
+                        System.out.println(next.describe());
+                        //maybe I should also include the amount of energy and moves left, or find a different way/place to display it
+                    }
+                }
+            }
+            case HELP -> {
+                System.out.println("Help");
+                System.out.println("The goal is to get to your first class before you're out of energy, moves, or money");
+                System.out.println("Commands:");
+                System.out.println("go <direction>          direction options: north, east, south, and west. use this command to go in that direction");
+                System.out.println("take <item>             pick up an item and add it to your inventory");
+                System.out.println("drop <item>             put down an item you are carrying");
+                System.out.println("look                    describe where you are");
+                System.out.println("inventory               list what you are carrying in your inventory");
+                System.out.println("help                    shows this list");
+                System.out.println("quit                    ends the game, your changes will not be saved");
+            }
+            case LOOK ->{
+                System.out.println(player.getLocation().describe());
+            }
+            case INVENTORY ->{
+                System.out.println(player.getInventory().describe());
+            }
+            case TAKE -> {
+                if (!command.hasTarget()){
+                    System.out.println("You must enter a target, take what?");
+                }
+                else{
+                    Item item = player.getLocation().removeItem(command.getTarget());
+                    if (item == null){
+                        System.out.println("There is no " + command.getTarget() + " here");
+                    }
+                    else{
+                        player.getInventory().add(item);
+                        System.out.println(item.getName() + " was added to your inventory");
+                    }
+                }
+            }
+            case DROP -> {
+                if (!command.hasTarget()){
+                    System.out.println("You must enter a target, drop what?");
+                }
+                else{
+                    Item item = player.getInventory().remove(command.getTarget());
+                    if (item == null){
+                        System.out.println("There is no " + command.getTarget() + " in your inventory");
+                    }
+                    else{
+                        player.getLocation().addItem(item);
+                        System.out.println(item.getName() + " was removed from your inventory");
+                    }
+                }
+            }
             default ->{
                 System.out.println("Not known yet");
             }
+
         }
     }
     public void play(){
