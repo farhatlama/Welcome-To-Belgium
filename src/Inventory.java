@@ -1,41 +1,96 @@
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a player's inventory.
+ * Stores items that the player collects during the game.
+ */
 public class Inventory {
-    private List<Item> items = new ArrayList<>();
 
+    /**
+     * The list of items currently stored in the inventory.
+     */
+    private final List<Item> items = new ArrayList<>();
+
+    /**
+     * Adds an item to the inventory.
+     *
+     * @param i the item to be added
+     * @throws IllegalArgumentException if the item is null
+     */
     public void add(Item i) {
+        if (i == null) {
+            throw new IllegalArgumentException("Cannot add a null item.");
+        }
+
         items.add(i);
     }
 
+    /**
+     * Removes an item from the inventory by its name.
+     *
+     * @param name the name of the item to remove
+     * @return the removed item, or null if the item is not found
+     */
     public Item remove(String name) {
-        for (Item i : items) {
-            if (i.getName().equalsIgnoreCase(name)) {
-                items.remove(i);
-                return i;
+        if (name == null) {
+            return null;
+        }
+
+        for (int index = 0; index < items.size(); index++) {
+            Item item = items.get(index);
+
+            if (item.getName().equalsIgnoreCase(name)) {
+                return items.remove(index);
             }
         }
+
         return null;
     }
 
+    /**
+     * Checks whether the inventory contains an item with the given name.
+     *
+     * @param name the name of the item to check
+     * @return true if the item exists, otherwise false
+     */
     public boolean has(String name) {
+        if (name == null) {
+            return false;
+        }
+
         for (Item i : items) {
             if (i.getName().equalsIgnoreCase(name)) {
                 return true;
             }
         }
+
         return false;
     }
-
+    /**
+     * Returns a copy of all items in the inventory.
+     *
+     * @return a copy of the inventory items
+     */
+    public List<Item> getItems() {
+        return new ArrayList<>(items);
+    }
+    /**
+     * Creates a description of all items in the inventory.
+     *
+     * @return a message listing the items, or a message indicating that the inventory is empty
+     */
     public String describe() {
         if (items.isEmpty()) {
             return "You're not carrying anything.";
         }
-        String s = "You have:";
-        for (Item i : items) {
-            s += "\n- " + i.getName();
-        }
-        return s;
-    }
 
+        StringBuilder description = new StringBuilder("You have:");
+
+        for (Item i : items) {
+            description.append("\n- ").append(i.getName());
+        }
+
+        return description.toString();
+    }
 }

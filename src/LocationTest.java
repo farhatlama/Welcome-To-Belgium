@@ -1,0 +1,51 @@
+
+public class LocationTest {
+
+    public static void main(String[] args) {
+
+        Location airport = new Location("Airport", "International airport");
+        Location station = new Location("Station", "Train station");
+
+        Item passport = new Item("Passport", "Travel document");
+
+        // TEST 1: Get location name
+        System.out.println("TEST 1: " + airport.getName());
+
+        // TEST 2: Add an item
+        airport.addItem(passport);
+        System.out.println("\nTEST 2: " + airport.describe());
+
+        // TEST 3: Remove an item
+        Item removed = airport.removeItem("passport");
+        System.out.println("\nTEST 3: " + removed.getName());
+
+        // TEST 4: Search for nonexistent item
+        System.out.println("\nTEST 4: " + airport.removeItem("Laptop"));
+
+        // TEST 5: Add normal exit
+        airport.addExit("North", station);
+        System.out.println("\nTEST 5: " +
+                (airport.getExit("north") != null));
+
+        // TEST 6: Direction with spaces and different case
+        System.out.println("\nTEST 6: " +
+                (airport.getExit(" NORTH ") != null));
+
+        // TEST 7: Missing direction
+        System.out.println("\nTEST 7: " +
+                (airport.getExit("south") == null));
+
+        // TEST 8: Null item
+        try {
+            airport.addItem(null);
+            System.out.println("\nTEST 8: FAILED");
+        } catch (IllegalArgumentException e) {
+            System.out.println("\nTEST 8: PASSED");
+        }
+
+        // TEST 9: Null direction
+        System.out.println("\nTEST 9: " +
+                (airport.getExit(null) == null));
+    }
+}
+

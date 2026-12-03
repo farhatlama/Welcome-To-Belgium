@@ -1,0 +1,381 @@
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Builds the locations, exits, items and people
+ * that make up the game world.
+ */
+public class WorldBuilder {
+
+    private final List<Item> startingItems = new ArrayList<>();
+
+    private Location arrivalsHall;
+    private Location baggageDesk;
+    private Location airportPlatform;
+    private Location brusselsCentral;
+    private Location communeOffice;
+    private Location bank;
+    private Location nightShop;
+    private Location metroStation;
+    private Location studentFlat;
+    private Location campus;
+    private Location lectureHall;
+
+    /**
+     * Creates the game world and all its locations.
+     */
+    public WorldBuilder() {
+
+        arrivalsHall = new Location(
+                "Arrivals Hall",
+                "You have just arrived in Belgium."
+        );
+
+        baggageDesk = new Location(
+                "Baggage Desk",
+                "A desk where passengers can collect their luggage."
+        );
+
+        airportPlatform = new Location(
+                "Airport Platform",
+                "The platform where you can catch a train."
+        );
+
+        brusselsCentral = new Location(
+                "Brussels Central",
+                "A busy railway station in the heart of Brussels."
+        );
+
+        communeOffice = new Location(
+                "Commune Office",
+                "The office where you register your residence."
+        );
+
+        bank = new Location(
+                "Bank",
+                "A bank where you can open a Belgian account."
+        );
+
+        nightShop = new Location(
+                "Night Shop",
+                "A small shop selling food and drinks."
+        );
+
+        metroStation = new Location(
+                "Metro Station",
+                "A metro station connecting different parts of Brussels."
+        );
+
+        studentFlat = new Location(
+                "Student Flat",
+                "A place where you can arrange your accommodation."
+        );
+
+        campus = new Location(
+                "Campus",
+                "Your university campus."
+        );
+
+        lectureHall = new Location(
+                "Lecture Hall",
+                "Your first lecture is about to begin!"
+        );
+
+        // Build the world
+        connectLocations();
+        createItems();
+        createPeople();
+        createStartingItems();
+    }
+
+    /**
+     * Connects all locations in the game world.
+     */
+    private void connectLocations() {
+
+        arrivalsHall.addExit("east", baggageDesk);
+        arrivalsHall.addExit("south", airportPlatform, "Suitcase");
+
+        baggageDesk.addExit("west", arrivalsHall);
+
+        airportPlatform.addExit("north", arrivalsHall);
+        airportPlatform.addExit("south", brusselsCentral, "Train Ticket");
+
+        brusselsCentral.addExit("north", communeOffice);
+        brusselsCentral.addExit("east", bank);
+        brusselsCentral.addExit("south", metroStation);
+        brusselsCentral.addExit("west", nightShop);
+
+        communeOffice.addExit("south", brusselsCentral);
+        bank.addExit("west", brusselsCentral);
+        nightShop.addExit("east", brusselsCentral);
+
+        metroStation.addExit("north", brusselsCentral);
+        metroStation.addExit("east", studentFlat, "MOBIB");
+        metroStation.addExit("south", campus, "MOBIB");
+
+        studentFlat.addExit("west", metroStation);
+
+        campus.addExit("north", metroStation);
+        campus.addExit("east", lectureHall, "Residence Card");
+    }
+
+    /**
+     * Creates items and places them in their starting locations.
+     */
+    private void createItems() {
+
+        // Flyer found at Brussels Central
+        Document flyer = new Document(
+                "Flyer",
+                "A suspicious advertisement from Kevin."
+        );
+
+        brusselsCentral.addItem(flyer);
+    }
+
+    /**
+     * Creates the people and places them in the game world.
+     */
+    private void createPeople() {
+
+        // Items exchanged with officials
+        Item suitcase = new Pass(
+                "Suitcase",
+                "Your collected luggage.",
+                "Airport"
+        );
+
+        Item attestation = new Document(
+                "Attestation",
+                "Your university registration attestation."
+        );
+
+        Item bankCard = new Document(
+                "Bank Card",
+                "Your Belgian bank card."
+        );
+
+        Item rentalContract = new Document(
+                "Rental Contract",
+                "Your accommodation rental contract."
+        );
+
+        Item residenceCard = new Document(
+                "Residence Card",
+                "Your Belgian residence card."
+        );
+
+        // Officials
+        Official baggageClerk = new Official(
+                "Baggage Clerk",
+                "Please show me your passport to collect your suitcase.",
+                "Passport",
+                suitcase
+        );
+
+        Official internationalOfficer = new Official(
+                "International Officer",
+                "I can help you obtain your university attestation.",
+                "Acceptance Letter",
+                attestation
+        );
+
+        Official banker = new Official(
+                "Banker",
+                "I need your university attestation.",
+                "Attestation",
+                bankCard
+        );
+
+        Official landlady = new Official(
+                "Landlady",
+                "I need your bank card before arranging your rental contract.",
+                "Bank Card",
+                rentalContract
+        );
+
+        Official communeClerk = new Official(
+                "Commune Clerk",
+                "Please show me your rental contract.",
+                "Rental Contract",
+                residenceCard
+        );
+
+        // Items sold by sellers
+        Item trainTicket = new Pass(
+                "Train Ticket",
+                "A ticket for travelling by train.",
+                "Brussels Central"
+        );
+
+        Item mobibCard = new Pass(
+                "MOBIB",
+                "A card for travelling by metro.",
+                "Metro"
+        );
+
+        Item waffle = new Consumable(
+                "Waffle",
+                "A Belgian waffle that restores 20 energy.",
+                20
+        );
+
+        // Sellers
+        Seller airportTicketMachine = new Seller(
+                "Airport Ticket Machine",
+                "Buy a train ticket for €10.",
+                "Airport Ticket Machine",
+                trainTicket,
+                10
+        );
+
+        Seller metroTicketMachine = new Seller(
+                "Metro Ticket Machine",
+                "Buy a MOBIB card for €15.",
+                "Metro Ticket Machine",
+                mobibCard,
+                15
+        );
+
+        Seller shopOwner = new Seller(
+                "Shop Owner",
+                "I sell Belgian waffles.",
+                "Brussels Night Shop",
+                waffle,
+                4
+        );
+
+        // Helper
+        Helper studentHelper = new Helper(
+                "Student",
+                "I have already completed my registration."
+        );
+
+        // Scammer
+        Scammer kevin = new Scammer(
+                "Kevin",
+                "A suspicious man offering a cheap studio."
+        );
+
+        // Place people in their respective locations
+        baggageDesk.addPerson(baggageClerk);
+        campus.addPerson(internationalOfficer);
+        bank.addPerson(banker);
+        studentFlat.addPerson(landlady);
+        communeOffice.addPerson(communeClerk);
+
+        airportPlatform.addPerson(airportTicketMachine);
+        metroStation.addPerson(metroTicketMachine);
+
+        nightShop.addPerson(shopOwner);
+        nightShop.addPerson(studentHelper);
+
+        brusselsCentral.addPerson(kevin);
+    }
+
+    /**
+     * Creates the items the player starts with.
+     */
+    private void createStartingItems() {
+
+        Item passport = new Document(
+                "Passport",
+                "Your official passport."
+        );
+
+        Item acceptanceLetter = new Document(
+                "Acceptance Letter",
+                "Your university acceptance letter."
+        );
+
+        startingItems.add(passport);
+        startingItems.add(acceptanceLetter);
+    }
+
+    /**
+     * Returns the starting items.
+     *
+     * @return a copy of the starting items list
+     */
+    public List<Item> getStartingItems() {
+        return new ArrayList<>(startingItems);
+    }
+
+
+    /**
+     * Adds the starting items to a player's inventory.
+     *
+     * @param player the player receiving the items
+     * @throws IllegalArgumentException if player is null
+     */
+    public void giveStartingItems(Player player) {
+
+        if (player == null) {
+            throw new IllegalArgumentException("Player cannot be null.");
+        }
+
+        for (Item item : startingItems) {
+            if (!player.getInventory().has(item.getName())) {
+                player.getInventory().add(item);
+            }
+        }
+    }
+
+
+    /**
+     * Returns the starting location of the game.
+     *
+     * @return Arrivals Hall
+     */
+    public Location getStartLocation() {
+        return arrivalsHall;
+    }
+
+    /**
+     * Returns the winning location of the game.
+     *
+     * @return Lecture Hall
+     */
+    public Location getGoalLocation() {
+        return lectureHall;
+    }
+
+    public Location getBaggageDesk() {
+        return baggageDesk;
+    }
+
+    public Location getAirportPlatform() {
+        return airportPlatform;
+    }
+
+    public Location getBrusselsCentral() {
+        return brusselsCentral;
+    }
+
+    public Location getCommuneOffice() {
+        return communeOffice;
+    }
+
+    public Location getBank() {
+        return bank;
+    }
+
+    public Location getNightShop() {
+        return nightShop;
+    }
+
+    public Location getMetroStation() {
+        return metroStation;
+    }
+
+    public Location getStudentFlat() {
+        return studentFlat;
+    }
+
+    public Location getCampus() {
+        return campus;
+    }
+
+}
