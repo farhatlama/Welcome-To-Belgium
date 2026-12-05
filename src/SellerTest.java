@@ -1,11 +1,12 @@
 
 public class SellerTest {
+
     public static void main(String[] args) {
 
         Location location = new Location("Night Shop", "A small shop.");
         Player player = new Player(location);
 
-        // TEST 1: Seller without selling functionality
+        // TEST 1: Basic seller
         Seller shopOwner = new Seller(
                 "Shop Owner",
                 "I sell food and drinks.",
@@ -15,7 +16,7 @@ public class SellerTest {
         System.out.println("TEST 1: Basic seller");
         System.out.println("Name: " + shopOwner.getName());
         System.out.println("Shop: " + shopOwner.getShopName());
-        System.out.println("Interaction: " + shopOwner.interact());
+        System.out.println("Interaction: " + shopOwner.interact(player));
 
         // TEST 2: Seller with selling functionality
         Item waffle = new Consumable(
@@ -37,27 +38,44 @@ public class SellerTest {
         System.out.println("Has Waffle: "
                 + player.getInventory().has("Waffle"));
 
-        // TEST 3: Successful purchase
-        System.out.println("\nTEST 3: Successful purchase");
-        System.out.println(seller.interact(player));
+        // TEST 3: First purchase
+        System.out.println("\nTEST 3: First purchase");
+        System.out.println(seller.buy(player));
+
+        // TEST 4: Second purchase
+        System.out.println("\nTEST 4: Second purchase");
+        System.out.println(seller.buy(player));
 
         System.out.println("Remaining money: " + player.getMoney());
-        System.out.println("Has Waffle: "
-                + player.getInventory().has("Waffle"));
 
-        // TEST 4: Insufficient money
-        player.spend(96);
+        // TEST 5: Check that both purchases are separate objects
+        Item firstWaffle = player.getInventory().getItems().get(0);
+        Item secondWaffle = player.getInventory().getItems().get(1);
 
-        System.out.println("\nTEST 4: Insufficient money");
+        System.out.println("\nTEST 5: Stock copy verification");
+        System.out.println("Both items have the same name: "
+                + firstWaffle.getName().equals(secondWaffle.getName()));
+
+        System.out.println("Different objects: "
+                + (firstWaffle != secondWaffle));
+
+        System.out.println("Both are Consumable: "
+                + (firstWaffle instanceof Consumable
+                && secondWaffle instanceof Consumable));
+
+        // TEST 6: Insufficient money
+        player.spend(player.getMoney());
+
+        System.out.println("\nTEST 6: Insufficient money");
         System.out.println("Money before: " + player.getMoney());
-        System.out.println(seller.interact(player));
+        System.out.println(seller.buy(player));
         System.out.println("Money after: " + player.getMoney());
 
-        // TEST 5: Invalid seller interaction
-        System.out.println("\nTEST 5: Null player");
+        // TEST 7: Null player
+        System.out.println("\nTEST 7: Null player");
 
         try {
-            seller.interact(null);
+            seller.buy(null);
             System.out.println("FAILED");
         } catch (IllegalArgumentException e) {
             System.out.println("PASSED");

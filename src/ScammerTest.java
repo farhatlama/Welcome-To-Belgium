@@ -14,22 +14,22 @@ public class ScammerTest {
                 "A suspicious man offering a cheap studio."
         );
 
-        System.out.println("Starting money: €" + player.getMoney());
+        System.out.println("Starting money: EUR" + player.getMoney());
 
         // TEST 1: First interaction - Kevin makes an offer
         System.out.println("\nTEST 1: First interaction");
         System.out.println(kevin.interact(player));
-        System.out.println("Money: €" + player.getMoney());
+        System.out.println("Money: EUR " + player.getMoney());
 
         // TEST 2: Second interaction - Kevin takes €50
         System.out.println("\nTEST 2: Second interaction");
         System.out.println(kevin.interact(player));
-        System.out.println("Money: €" + player.getMoney());
+        System.out.println("Money: EUR " + player.getMoney());
 
         // TEST 3: Third interaction - Kevin cannot scam again
         System.out.println("\nTEST 3: Third interaction");
         System.out.println(kevin.interact(player));
-        System.out.println("Money: €" + player.getMoney());
+        System.out.println("Money: EUR " + player.getMoney());
 
         // TEST 4: Verify final money
         System.out.println("\nTEST 4: Final money check");

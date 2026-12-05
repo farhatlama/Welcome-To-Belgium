@@ -19,15 +19,20 @@ public class Helper extends Person {
     }
 
     /**
-     * Interacts with the player and gives a hint and free coffee once.
+     * Interacts with the player and gives advice every time.
+     * Free coffee is given only once.
      *
      * @param player the player interacting with the helper
      * @return the helper's response
      */
+    @Override
     public String interact(Player player) {
         if (player == null) {
             throw new IllegalArgumentException("Player cannot be null.");
         }
+
+        String advice = getName() + ": The university international office "
+                + "can give you an attestation. The bank may accept it as proof.";
 
         if (!given) {
             Consumable coffee = new Consumable(
@@ -39,13 +44,9 @@ public class Helper extends Person {
             player.getInventory().add(coffee);
             given = true;
 
-            return getName() + ": " +
-                    "The university international office can give you an attestation. " +
-                    "The bank may accept it as proof. Here, have a free coffee!";
+            return advice + " Here, have a free coffee!";
         }
 
-        return getName() + ": " +
-                "I already gave you my advice and coffee. Good luck!";
+        return advice + " Good luck!";
     }
 }
-

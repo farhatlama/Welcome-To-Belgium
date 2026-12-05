@@ -4,18 +4,9 @@
  */
 public class Item {
 
-    /** The name of the item. */
     private final String name;
-
-    /** The description of the item. */
     private final String description;
 
-    /**
-     * Creates an item with a name and description.
-     *
-     * @param name the item name
-     * @param description the item description
-     */
     public Item(String name, String description) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Item name cannot be empty.");
@@ -29,21 +20,36 @@ public class Item {
         this.description = description;
     }
 
-    /**
-     * Returns the item name.
-     *
-     * @return the item name
-     */
     public String getName() {
         return name;
     }
 
-    /**
-     * Returns the item description.
-     *
-     * @return the item description
-     */
     public String getDescription() {
         return description;
+    }
+
+    public String use(Player player) {
+        if (player == null) {
+            throw new IllegalArgumentException("Player cannot be null.");
+        }
+
+        return "You cannot use " + name + ".";
+    }
+
+    public Item copy() {
+        return new Item(name, description);
+    }
+
+    public boolean allowsAccess(String destination) {
+        return false;
+    }
+
+    /**
+     * Checks whether this item can be dropped.
+     *
+     * @return true if the item can be dropped
+     */
+    public boolean canDrop() {
+        return true;
     }
 }

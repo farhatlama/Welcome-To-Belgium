@@ -25,61 +25,73 @@ public class WorldBuilder {
     /**
      * Creates the game world and all its locations.
      */
+
     public WorldBuilder() {
 
         arrivalsHall = new Location(
                 "Arrivals Hall",
-                "You have just arrived in Belgium."
+                "You have just arrived in Belgium.",
+                "New country, new university, and already I am wondering where my luggage is!"
         );
 
         baggageDesk = new Location(
                 "Baggage Desk",
-                "A desk where passengers can collect their luggage."
+                "A desk where passengers can collect their luggage.",
+                "Hopefully the baggage clerk can solve my first problem in Belgium."
         );
 
         airportPlatform = new Location(
                 "Airport Platform",
-                "The platform where you can catch a train."
+                "The platform where you can catch a train.",
+                "I need a train ticket before I can reach Brussels Central."
         );
 
         brusselsCentral = new Location(
                 "Brussels Central",
-                "A busy railway station in the heart of Brussels."
+                "A busy railway station in the heart of Brussels.",
+                "So many people! I hope I can find my way around this city."
         );
 
         communeOffice = new Location(
                 "Commune Office",
-                "The office where you register your residence."
+                "The office where you register your residence.",
+                "I need a rental contract before I can get my residence card."
         );
 
         bank = new Location(
                 "Bank",
-                "A bank where you can open a Belgian account."
+                "A bank where you can open a Belgian account.",
+                "Opening a bank account sounds easy. Why does everyone need another document?"
         );
 
         nightShop = new Location(
                 "Night Shop",
-                "A small shop selling food and drinks."
+                "A small shop selling food and drinks.",
+                "Maybe someone here knows how international students manage all this paperwork."
         );
 
         metroStation = new Location(
                 "Metro Station",
-                "A metro station connecting different parts of Brussels."
+                "A metro station connecting different parts of Brussels.",
+                "I hope the metro is running. A strike would be the last thing I need!"
         );
 
         studentFlat = new Location(
                 "Student Flat",
-                "A place where you can arrange your accommodation."
+                "A place where you can arrange your accommodation.",
+                "Finding a room is difficult enough. Now I need a rental contract too!"
         );
 
         campus = new Location(
                 "Campus",
-                "Your university campus."
+                "Your university campus.",
+                "I am finally at the university. I still need my residence card before class!"
         );
 
         lectureHall = new Location(
                 "Lecture Hall",
-                "Your first lecture is about to begin!"
+                "Your first lecture is about to begin!",
+                "I made it! Now I can finally attend my first lecture in Belgium."
         );
 
         // Build the world
@@ -88,7 +100,6 @@ public class WorldBuilder {
         createPeople();
         createStartingItems();
     }
-
     /**
      * Connects all locations in the game world.
      */
@@ -100,7 +111,7 @@ public class WorldBuilder {
         baggageDesk.addExit("west", arrivalsHall);
 
         airportPlatform.addExit("north", arrivalsHall);
-        airportPlatform.addExit("south", brusselsCentral, "Train Ticket");
+        airportPlatform.addExit("south", brusselsCentral, "Brussels Central");
 
         brusselsCentral.addExit("north", communeOffice);
         brusselsCentral.addExit("east", bank);
@@ -112,8 +123,8 @@ public class WorldBuilder {
         nightShop.addExit("east", brusselsCentral);
 
         metroStation.addExit("north", brusselsCentral);
-        metroStation.addExit("east", studentFlat, "MOBIB");
-        metroStation.addExit("south", campus, "MOBIB");
+        metroStation.addExit("east", studentFlat, "Metro");
+        metroStation.addExit("south", campus, "Metro");
 
         studentFlat.addExit("west", metroStation);
 
@@ -129,9 +140,10 @@ public class WorldBuilder {
         // Flyer found at Brussels Central
         Document flyer = new Document(
                 "Flyer",
-                "A suspicious advertisement from Kevin."
+                "A suspicious advertisement from Kevin. "
+                        + "He promises a cheap studio, but payment must be made in cash. "
+                        + "There is no proper address, and the phone number is unusually short."
         );
-
         brusselsCentral.addItem(flyer);
     }
 

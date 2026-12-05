@@ -2,7 +2,7 @@
 /**
  * Represents a person that the player can interact with.
  */
-public class Person {
+public abstract class Person {
 
     /** The person's name. */
     private final String name;
@@ -48,18 +48,10 @@ public class Person {
     }
 
     /**
-     * Returns a basic description of the person.
+     * Defines how this person interacts with the player.
      *
-     * @return the person's name and description
+     * @param player the player interacting with this person
+     * @return the interaction response
      */
-    public String interact() {
-        return name + ": " + description;
-    }
-    public String interact(Player player) {
-        if (player == null) {
-            throw new IllegalArgumentException("Player cannot be null.");
-        }
-
-        return interact();
-    }
+    public abstract String interact(Player player);
 }

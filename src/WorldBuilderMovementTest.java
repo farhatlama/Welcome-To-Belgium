@@ -4,7 +4,6 @@ public class WorldBuilderMovementTest {
     public static void main(String[] args) {
 
         WorldBuilder world = new WorldBuilder();
-
         Player player = new Player(world.getStartLocation());
 
         System.out.println("Starting location: "
@@ -35,15 +34,13 @@ public class WorldBuilderMovementTest {
 
         Exit trainExit = player.getLocation().getExit("south");
 
-        System.out.println("Without Train Ticket: "
-                + trainExit.canPass(player));
+        System.out.println("Without Train Ticket: " + trainExit.canPass(player));
 
         player.getInventory().add(
-                new Item("Train Ticket", "A train ticket.")
+                new Pass("Train Ticket", "A train ticket.", "Brussels Central")
         );
 
-        System.out.println("With Train Ticket: "
-                + trainExit.canPass(player));
+        System.out.println("With Train Ticket: " + trainExit.canPass(player));
 
         if (trainExit.canPass(player)) {
             player.setLocation(trainExit.getDestination());
@@ -72,7 +69,7 @@ public class WorldBuilderMovementTest {
         System.out.println("Without MOBIB: " + campusExit.canPass(player));
 
         player.getInventory().add(
-                new Item("MOBIB", "A public transport pass.")
+                new Pass("MOBIB", "A public transport pass.", "Metro")
         );
 
         System.out.println("With MOBIB: " + campusExit.canPass(player));

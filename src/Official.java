@@ -49,6 +49,7 @@ public class Official extends Person {
      * @param player the player interacting with the official
      * @return a message describing the result
      */
+    @Override
     public String interact(Player player) {
         if (player == null) {
             throw new IllegalArgumentException("Player cannot be null.");

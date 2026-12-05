@@ -1,3 +1,4 @@
+
 /**
  * Represents a pass that allows the player to access a particular area.
  */
@@ -38,7 +39,34 @@ public class Pass extends Item {
      * @param destination the destination to check
      * @return true if the destination matches, otherwise false
      */
+    @Override
     public boolean allowsAccess(String destination) {
-        return destination != null && access.equalsIgnoreCase(destination.trim());
+        return destination != null
+                && access.equalsIgnoreCase(destination.trim());
+    }
+
+    /**
+     * Describes the access provided by this pass.
+     *
+     * @param player the player using the pass
+     * @return a message describing the pass
+     */
+    @Override
+    public String use(Player player) {
+        if (player == null) {
+            throw new IllegalArgumentException("Player cannot be null.");
+        }
+
+        return "This pass provides access to " + access + ".";
+    }
+
+    /**
+     * Creates a copy of this pass.
+     *
+     * @return a new pass with the same properties
+     */
+    @Override
+    public Pass copy() {
+        return new Pass(getName(), getDescription(), access);
     }
 }

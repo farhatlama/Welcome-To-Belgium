@@ -38,17 +38,28 @@ public class Consumable extends Item {
      * Uses this consumable to restore the player's energy.
      *
      * @param player the player using the consumable
+     * @return a message describing the result
      */
-    public void use(Player player) {
+    @Override
+    public String use(Player player) {
         if (player == null) {
             throw new IllegalArgumentException("Player cannot be null.");
         }
 
         player.changeEnergy(energyRestore);
-
-        // Remove the consumable after using it
         player.getInventory().remove(getName());
+
+        return "You used " + getName() + " and restored "
+                + energyRestore + " energy.";
     }
 
+    /**
+     * Creates a copy of this consumable.
+     *
+     * @return a new consumable with the same properties
+     */
+    @Override
+    public Consumable copy() {
+        return new Consumable(getName(), getDescription(), energyRestore);
+    }
 }
-

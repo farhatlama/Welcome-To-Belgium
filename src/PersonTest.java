@@ -12,6 +12,6 @@ public class PersonTest {
 
         System.out.println("Name: " + person.getName());
         System.out.println("Description: " + person.getDescription());
-        System.out.println("Interaction: " + person.interact());
+        System.out.println("Interaction: " + person.interact(player));
     }
 }

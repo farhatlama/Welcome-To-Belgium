@@ -13,7 +13,7 @@ public class Location {
 
     private final String name;
     private final String description;
-
+    private final String thought;
     private final Map<String, Exit> exits;
     private final List<Item> items;
     private final List<Person> people;
@@ -25,6 +25,10 @@ public class Location {
      * @param description the description of the location
      */
     public Location(String name, String description) {
+        this(name, description, "I wonder what happens next...");
+    }
+
+    public Location(String name, String description, String thought) {
 
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Location name cannot be empty.");
@@ -34,8 +38,13 @@ public class Location {
             throw new IllegalArgumentException("Location description cannot be empty.");
         }
 
+        if (thought == null || thought.isBlank()) {
+            throw new IllegalArgumentException("Location thought cannot be empty.");
+        }
+
         this.name = name;
         this.description = description;
+        this.thought = thought;
 
         this.exits = new HashMap<>();
         this.items = new ArrayList<>();
@@ -49,6 +58,9 @@ public class Location {
      */
     public String getName() {
         return name;
+    }
+    public String getThought() {
+        return thought;
     }
 
     /**

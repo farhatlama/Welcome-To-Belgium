@@ -11,6 +11,9 @@ public class Player {
     /** Amount of money the player starts with. */
     private static final int START_MONEY = 100;
 
+    /** Minimum amount needed to afford the cheapest item. */
+    private static final int MINIMUM_ITEM_PRICE = 4;
+
     /** The player's current location. */
     private Location current;
 
@@ -108,5 +111,14 @@ public class Player {
 
         money -= amount;
         return true;
+    }
+
+    /**
+     * Checks whether the player can afford the cheapest item.
+     *
+     * @return true if the player has less than the minimum required money
+     */
+    public boolean isBroke() {
+        return money < MINIMUM_ITEM_PRICE;
     }
 }

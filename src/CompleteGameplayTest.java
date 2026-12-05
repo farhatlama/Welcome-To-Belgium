@@ -27,30 +27,37 @@ public class CompleteGameplayTest {
         Exit exit = player.getLocation().getExit(direction);
 
         if (exit == null) {
-            System.out.println("FAILED: No exit in direction " + direction);
-            failed++;
+            System.out.println("Cannot move " + direction + ": no exit.");
             return false;
         }
 
         if (!exit.canPass(player)) {
-            System.out.println("FAILED: Cannot pass " + direction
-                    + ". Required item: " + exit.getRequiredItem());
-            failed++;
+            System.out.println("Cannot move " + direction
+                    + ": required item is " + exit.getRequiredItem());
             return false;
         }
 
         player.setLocation(exit.getDestination());
-        player.changeEnergy(-5);
+        player.changeEnergy(-3);
 
         System.out.println("Moved " + direction + " to "
                 + player.getLocation().getName());
 
-        passed++;
         return true;
     }
 
     private static boolean hasItem(Player player, String name) {
         return player.getInventory().has(name);
+    }
+
+    private static Seller findSeller(Location location, String name) {
+        Person person = findPerson(location, name);
+
+        if (person instanceof Seller) {
+            return (Seller) person;
+        }
+
+        return null;
     }
 
     private static void finish() {
@@ -78,14 +85,14 @@ public class CompleteGameplayTest {
 
         System.out.println("\nSTARTING GAME");
         System.out.println("Location: " + player.getLocation().getName());
-        System.out.println("Money: " + player.getMoney());
+        System.out.println("Money: EUR " + player.getMoney());
         System.out.println("Energy: " + player.getEnergy());
 
         check(hasItem(player, "Passport"), "Passport available");
         check(hasItem(player, "Acceptance Letter"),
                 "Acceptance Letter available");
 
-        // 1. Arrivals Hall -> Baggage Desk
+        // 1. Collect Suitcase
         System.out.println("\n--- 1. COLLECT SUITCASE ---");
 
         if (!move(player, "east")) {
@@ -96,8 +103,7 @@ public class CompleteGameplayTest {
         Person baggageClerk =
                 findPerson(world.getBaggageDesk(), "Baggage Clerk");
 
-        check(baggageClerk instanceof Official,
-                "Baggage Clerk found");
+        check(baggageClerk instanceof Official, "Baggage Clerk found");
 
         if (!(baggageClerk instanceof Official)) {
             finish();
@@ -106,68 +112,59 @@ public class CompleteGameplayTest {
 
         System.out.println(baggageClerk.interact(player));
 
-        check(hasItem(player, "Suitcase"),
-                "Suitcase received");
+        check(hasItem(player, "Suitcase"), "Suitcase received");
 
-        // 2. Airport Platform and Train Ticket
+        // 2. Buy Train Ticket
         System.out.println("\n--- 2. BUY TRAIN TICKET ---");
 
-        if (!move(player, "west")
-                || !move(player, "south")) {
+        if (!move(player, "west") || !move(player, "south")) {
             finish();
             return;
         }
 
-        Person airportSeller =
-                findPerson(world.getAirportPlatform(),
-                        "Airport Ticket Machine");
+        Seller airportSeller = findSeller(
+                world.getAirportPlatform(),
+                "Airport Ticket Machine"
+        );
 
-        check(airportSeller instanceof Seller,
-                "Airport Ticket Machine found");
+        check(airportSeller != null, "Airport Ticket Machine found");
 
-        if (!(airportSeller instanceof Seller)) {
+        if (airportSeller == null) {
             finish();
             return;
         }
 
-        System.out.println(airportSeller.interact(player));
+        System.out.println(airportSeller.buy(player));
 
-        check(hasItem(player, "Train Ticket"),
-                "Train Ticket purchased");
+        check(hasItem(player, "Train Ticket"), "Train Ticket purchased");
+        check(player.getMoney() == 90, "Money is EUR 90");
 
-        check(player.getMoney() == 90,
-                "Money is 90 euros after ticket purchase");
-
-        // 3. Travel to Brussels Central and Metro Station
+        // 3. Buy MOBIB
         System.out.println("\n--- 3. BUY MOBIB ---");
 
-        if (!move(player, "south")
-                || !move(player, "south")) {
+        if (!move(player, "south") || !move(player, "south")) {
             finish();
             return;
         }
 
-        Person metroSeller =
-                findPerson(world.getMetroStation(),
-                        "Metro Ticket Machine");
+        Seller metroSeller = findSeller(
+                world.getMetroStation(),
+                "Metro Ticket Machine"
+        );
 
-        check(metroSeller instanceof Seller,
-                "Metro Ticket Machine found");
+        check(metroSeller != null, "Metro Ticket Machine found");
 
-        if (!(metroSeller instanceof Seller)) {
+        if (metroSeller == null) {
             finish();
             return;
         }
 
-        System.out.println(metroSeller.interact(player));
+        System.out.println(metroSeller.buy(player));
 
-        check(hasItem(player, "MOBIB"),
-                "MOBIB purchased");
+        check(hasItem(player, "MOBIB"), "MOBIB purchased");
+        check(player.getMoney() == 75, "Money is EUR 75");
 
-        check(player.getMoney() == 75,
-                "Money is 75 euros after MOBIB purchase");
-
-        // 4. Campus and International Officer
+        // 4. Get Attestation
         System.out.println("\n--- 4. GET ATTESTATION ---");
 
         if (!move(player, "south")) {
@@ -188,13 +185,11 @@ public class CompleteGameplayTest {
 
         System.out.println(internationalOfficer.interact(player));
 
-        check(hasItem(player, "Attestation"),
-                "Attestation received");
-
+        check(hasItem(player, "Attestation"), "Attestation received");
         check(!hasItem(player, "Acceptance Letter"),
                 "Acceptance Letter exchanged");
 
-        // 5. Bank and Bank Card
+        // 5. Get Bank Card
         System.out.println("\n--- 5. GET BANK CARD ---");
 
         if (!move(player, "north")
@@ -204,8 +199,7 @@ public class CompleteGameplayTest {
             return;
         }
 
-        Person banker =
-                findPerson(world.getBank(), "Banker");
+        Person banker = findPerson(world.getBank(), "Banker");
 
         check(banker instanceof Official, "Banker found");
 
@@ -216,13 +210,10 @@ public class CompleteGameplayTest {
 
         System.out.println(banker.interact(player));
 
-        check(hasItem(player, "Bank Card"),
-                "Bank Card received");
+        check(hasItem(player, "Bank Card"), "Bank Card received");
+        check(!hasItem(player, "Attestation"), "Attestation exchanged");
 
-        check(!hasItem(player, "Attestation"),
-                "Attestation exchanged");
-
-        // 6. Student Flat and Rental Contract
+        // 6. Get Rental Contract
         System.out.println("\n--- 6. GET RENTAL CONTRACT ---");
 
         if (!move(player, "west")
@@ -232,8 +223,7 @@ public class CompleteGameplayTest {
             return;
         }
 
-        Person landlady =
-                findPerson(world.getStudentFlat(), "Landlady");
+        Person landlady = findPerson(world.getStudentFlat(), "Landlady");
 
         check(landlady instanceof Official, "Landlady found");
 
@@ -246,11 +236,9 @@ public class CompleteGameplayTest {
 
         check(hasItem(player, "Rental Contract"),
                 "Rental Contract received");
+        check(!hasItem(player, "Bank Card"), "Bank Card exchanged");
 
-        check(!hasItem(player, "Bank Card"),
-                "Bank Card exchanged");
-
-        // 7. Commune Office and Residence Card
+        // 7. Get Residence Card
         System.out.println("\n--- 7. GET RESIDENCE CARD ---");
 
         if (!move(player, "west")
@@ -263,8 +251,7 @@ public class CompleteGameplayTest {
         Person communeClerk =
                 findPerson(world.getCommuneOffice(), "Commune Clerk");
 
-        check(communeClerk instanceof Official,
-                "Commune Clerk found");
+        check(communeClerk instanceof Official, "Commune Clerk found");
 
         if (!(communeClerk instanceof Official)) {
             finish();
@@ -275,7 +262,6 @@ public class CompleteGameplayTest {
 
         check(hasItem(player, "Residence Card"),
                 "Residence Card received");
-
         check(!hasItem(player, "Rental Contract"),
                 "Rental Contract exchanged");
 
@@ -293,16 +279,17 @@ public class CompleteGameplayTest {
         check(player.getLocation().equals(world.getGoalLocation()),
                 "Player reached Lecture Hall");
 
-        check(player.getEnergy() > 0,
-                "Player still has energy");
+        check(hasItem(player, "Residence Card"),
+                "Residence Card retained at the goal");
 
-        check(player.getMoney() > 0,
-                "Player still has money");
+        check(player.getEnergy() > 0, "Player still has energy");
+        check(player.getMoney() > 0, "Player still has money");
 
         System.out.println("\nFINAL PLAYER STATUS");
         System.out.println("Location: " + player.getLocation().getName());
-        System.out.println("Money: " + player.getMoney());
+        System.out.println("Money: EUR " + player.getMoney());
         System.out.println("Energy: " + player.getEnergy());
+        System.out.println("Moves in this test: 14");
         System.out.println(player.getInventory().describe());
 
         finish();

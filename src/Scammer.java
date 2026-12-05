@@ -4,6 +4,9 @@
  */
 public class Scammer extends Person {
 
+    /** Amount of money requested by the scammer. */
+    private static final int SCAM_AMOUNT = 50;
+
     private boolean offered;
     private boolean scammed;
 
@@ -25,6 +28,7 @@ public class Scammer extends Person {
      * @param player the player interacting with the scammer
      * @return the scammer's response
      */
+    @Override
     public String interact(Player player) {
         if (player == null) {
             throw new IllegalArgumentException("Player cannot be null.");
@@ -36,16 +40,17 @@ public class Scammer extends Person {
 
         if (!offered) {
             offered = true;
-            return getName() + ": I know a cheap studio! " +
-                    "Just give me 50 euros for the key.";
+            return getName() + ": I know a cheap studio! "
+                    + "Just give me " + SCAM_AMOUNT + " euros for the key.";
         }
 
-        if (player.spend(50)) {
+        if (player.spend(SCAM_AMOUNT)) {
             scammed = true;
-            return getName() + ": Thanks for the 50 euros! " +
-                    "You have been scammed.";
+            return getName() + ": Thanks for the " + SCAM_AMOUNT + " euros! "
+                    + "You have been scammed.";
         }
 
-        return getName() + ": You don't even have 50 euros!";
+        return getName() + ": You don't even have "
+                + SCAM_AMOUNT + " euros!";
     }
 }

@@ -8,13 +8,6 @@ public class Seller extends Person {
     private final Item stock;
     private final int price;
 
-    /**
-     * Creates a seller without selling functionality.
-     *
-     * @param name the seller's name
-     * @param description a description of the seller
-     * @param shopName the name of the shop
-     */
     public Seller(String name, String description, String shopName) {
         super(name, description);
 
@@ -27,15 +20,6 @@ public class Seller extends Person {
         this.price = 0;
     }
 
-    /**
-     * Creates a seller who sells a particular item.
-     *
-     * @param name the seller's name
-     * @param description a description of the seller
-     * @param shopName the name of the shop
-     * @param stock the item being sold
-     * @param price the selling price
-     */
     public Seller(String name, String description, String shopName,
                   Item stock, int price) {
         super(name, description);
@@ -55,13 +39,36 @@ public class Seller extends Person {
         this.price = price;
     }
 
-    /**
-     * Returns the shop name.
-     *
-     * @return the shop name
-     */
     public String getShopName() {
         return shopName;
+    }
+
+    /**
+     * Checks whether this seller sells the requested item.
+     *
+     * @param itemName the requested item name
+     * @return true if the seller has that item
+     */
+    public boolean sells(String itemName) {
+        return stock != null
+                && itemName != null
+                && stock.getName().equalsIgnoreCase(itemName.trim());
+    }
+
+    /**
+     * Displays the seller's welcome message.
+     *
+     * @param player the interacting player
+     * @return the welcome message
+     */
+    @Override
+    public String interact(Player player) {
+        if (player == null) {
+            throw new IllegalArgumentException("Player cannot be null.");
+        }
+
+        return getName() + ": Welcome to " + shopName
+                + "! " + getDescription();
     }
 
     /**
@@ -70,34 +77,22 @@ public class Seller extends Person {
      * @param player the player making the purchase
      * @return a message describing the result
      */
-    public String interact(Player player) {
+    public String buy(Player player) {
         if (player == null) {
             throw new IllegalArgumentException("Player cannot be null.");
         }
 
         if (stock == null) {
-            return getName() + ": Welcome to " + shopName
-                    + "! " + getDescription();
+            return getName() + ": Nothing is available for sale.";
         }
 
         if (!player.spend(price)) {
             return getName() + ": You don't have enough money.";
         }
 
-        player.getInventory().add(stock);
+        player.getInventory().add(stock.copy());
 
         return getName() + ": You bought " + stock.getName()
-                + " for €" + price + ".";
-    }
-
-    /**
-     * Returns the original welcome message.
-     *
-     * @return the interaction message
-     */
-    @Override
-    public String interact() {
-        return getName() + ": Welcome to " + shopName
-                + "! " + getDescription();
+                + " for EUR " + price + ".";
     }
 }
