@@ -12,7 +12,7 @@ public class Game{
     private boolean running = true;
 
 
-    public Game(){  //the player needs a starting room, so before creating a player we need to WorldBuilder()
+    public Game(){  //build the world first, then put the player in the starting room
         WorldBuilder world = new WorldBuilder();
         player = new Player(world.getStartLocation());
         parser = new CommandParser();
@@ -56,7 +56,7 @@ public class Game{
             case HELP -> {
                 System.out.println("Help");
                 System.out.println("The goal is to get to your first class before you're out of energy, moves, or money");
-                System.out.println("Going, taking,dropping,talking, buying, using and waiting each cost one move, even at a failed attempt.");
+                System.out.println("Going, taking, dropping, talking, buying, using and waiting each cost one move, even at a failed attempt.");
                 System.out.println("Walking to places also tires you, making you lose " + MOV_ENERGY + " energy");
                 System.out.println("Commands:");
                 System.out.println("go <direction>          direction options: north, east, south, and west. use this command to go in that direction");
@@ -65,8 +65,8 @@ public class Game{
                 System.out.println("talk <person>           talk to someone in your current location");
                 System.out.println("buy <item>              buy an item from a seller");
                 System.out.println("use <item>              use an item from your inventory");
-                System.out.println("wait                    wait for a while, costs " + WAIT_ENERGY + "energy");
-                System.out.println("think                   hear your own thoughs about this place");
+                System.out.println("wait                    wait for a while, costs " + WAIT_ENERGY + " energy");
+                System.out.println("think                   hear your own thoughts about this place");
                 System.out.println("look                    describe where you are");
                 System.out.println("inventory               list what you are carrying in your inventory");
                 System.out.println("help                    shows this list");
@@ -167,7 +167,7 @@ public class Game{
             }
             case WAIT -> {
                 player.changeEnergy(-WAIT_ENERGY);
-                System.out.println("You wait for a while. You lost" + WAIT_ENERGY + " energy");
+                System.out.println("You wait for a while. You lost " + WAIT_ENERGY + " energy");
                 counted = true;
             }
             case THINK -> {
