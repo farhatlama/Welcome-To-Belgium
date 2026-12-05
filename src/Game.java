@@ -1,8 +1,8 @@
 import java.util.Scanner;
 
 public class Game{
-    private static final int MAX_MOVES = 50; //put it as 10 for now since the game is in a very basic version
-    private static final int MOV_ENERGY = 5;
+    private static final int MAX_MOVES = 50; 
+    private static final int MOV_ENERGY = 3;
     private static final int WAIT_ENERGY = 10;
 
     private Player player;
@@ -12,7 +12,7 @@ public class Game{
     private boolean running = true;
 
 
-    public Game(){  //the player needs a starting room, so before creating a player we need to createworld()
+    public Game(){  //the player needs a starting room, so before creating a player we need to WorldBuilder()
         WorldBuilder world = new WorldBuilder();
         player = new Player(world.getStartLocation());
         parser = new CommandParser();
@@ -20,22 +20,7 @@ public class Game{
         goal = world.getGoalLocation();
     }
 
-    private Location createWorld(){ //to create the world, we need to make the rooms, connect them, put items, set goal and return the start
-        Location airport = new Location("Airport", "You just landed in Brussels airport.");
-        Location station = new Location("Train Station", "Trains to Etterbeek leave from here");
-        Location campus = new Location("Campus", "Your first class is about to start.");
 
-        airport.addExit("north", station);
-        station.addExit("south", airport);
-        station.addExit("east", campus, "Ticket");
-        campus.addExit("west", station);
-
-        airport.addItem(new Item("Passport", "Your passport."));
-        station.addItem(new Item ("Ticket", "A train ticket."));
-
-        goal = campus;
-        return airport; //since airport is the starting location
-    }
     private void handle(Command command){
         boolean counted = false;
         switch(command.getWord()){ //need to put what happens for each case in the CommandWord enum
