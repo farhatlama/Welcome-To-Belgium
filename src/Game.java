@@ -32,7 +32,7 @@ public class Game{
         if (!checkTarget(command, "take what?")){
             return false;
         }
-        else{
+
             Item item = player.getLocation().removeItem(command.getTarget());
             if (item == null){
                 System.out.println("There is no " + command.getTarget() + " here");
@@ -45,7 +45,7 @@ public class Game{
             }
         }
 
-    }
+
     private void quit(){
         running = false;
     }
@@ -283,6 +283,10 @@ public class Game{
         }
     }
 
+    private void lose(String reason){
+        System.out.println(reason);
+        System.out.println("You decide to go back home...at least you gave Belgium a try");
+    }
     private void checkEnd(){
         if (!running){
             System.out.println("Thank you for playing the game");
@@ -296,18 +300,15 @@ public class Game{
             running = false;
         }
         else if (player.getEnergy() <= 0){
-            System.out.println("You are exhausted and cannot continue the adventure");
-            System.out.println("You decide to go back home...at least you gave Belgium a try");
+            lose("You are exhausted and cannot continue the adventure");
             running = false;
         }
         else if(player.isBroke()){
-            System.out.println("You are out of money, you are too broke to continue");
-            System.out.println("You decide to go back home...at least you gave Belgium a try");
+            lose("You are out of money, you are too broke to continue");
             running = false;
         }
         else if(moves >= MAX_MOVES){
-            System.out.println("You ran out of time, class has already started");
-            System.out.println("You decide to go back home...at least you gave Belgium a try");
+            lose("You ran out of time, class has already started");
             running = false;
         }
     }
