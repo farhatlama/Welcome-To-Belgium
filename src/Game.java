@@ -20,10 +20,16 @@ public class Game{
         goal = world.getGoalLocation();
     }
 
+    private boolean checkTarget(Command command, String question){
+        if (!command.hasTarget()){
+            System.out.println("You must enter a target, " + question);
+            return false;
+        }
+        return true;
+    }
 
     private boolean take (Command command){
-        if (!command.hasTarget()){
-            System.out.println("You must enter a target, take what?");
+        if (!checkTarget(command, "take what")){
             return false;
         }
         else{
@@ -45,8 +51,7 @@ public class Game{
     }
 
     private boolean go(Command command){
-        if (!command.hasTarget()){
-            System.out.println("You must enter a target, go where?");
+        if (!checkTarget(command, "go where")){
             return false;
         }
         else{
@@ -95,8 +100,7 @@ public class Game{
     }
 
     private boolean drop (Command command){
-        if (!command.hasTarget()){
-            System.out.println("You must enter a target, drop what?");
+        if (!checkTarget(command, "drop what?")){
             return  false;
         }
         else{
@@ -117,9 +121,8 @@ public class Game{
             }
         }
     }
-    private boolean talk(Comand command) {
-        if (!command.hasTarget()) {
-            System.out.println("You must enter a target, talk to who?");
+    private boolean talk(Command command) {
+        if (!checkTarget(command, "talk to who?")){
             return  false;
         } else {
             Person person = findPerson(command.getTarget());
@@ -133,8 +136,7 @@ public class Game{
         }
     }
     private boolean buy(Command command) {
-        if (!command.hasTarget()){
-            System.out.println("You must enter a target, buy what?");
+        if (!checkTarget(command, "by what?")){
             return  false;
         }
         else{
@@ -151,8 +153,7 @@ public class Game{
     }
 
     private boolean use (Command command){
-        if (!command.hasTarget()){
-            System.out.println("You must enter a target, use what?");
+        if (!checkTarget(command, "use what?")){
             return  false;
         }
         else{
