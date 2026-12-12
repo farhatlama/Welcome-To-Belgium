@@ -257,7 +257,7 @@ public class Game{
 
     private Seller findSeller(String itemName){ //finds a seller who sells that item
         for (Person person : player.getLocation().getPeople()) {
-            if (p instanceof Seller seller && seller.sells(itemName)) {
+            if (person instanceof Seller seller && seller.sells(itemName)) {
                 return seller;
             }
         }
@@ -275,8 +275,8 @@ public class Game{
                 break;
             }
             String input = scanner.nextLine();
-            Command command = parser.parse(command);
-            handle(cmd);
+            Command command = parser.parse(input);
+            handle(command);
             checkEnd();
         }
     }
