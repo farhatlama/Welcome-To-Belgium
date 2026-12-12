@@ -21,154 +21,199 @@ public class Game{
     }
 
 
+    private boolean take (Command command){
+        if (!command.hasTarget()){
+            System.out.println("You must enter a target, take what?");
+        }
+        else{
+            Item item = player.getLocation().removeItem(command.getTarget());
+            if (item == null){
+                System.out.println("There is no " + command.getTarget() + " here");
+                counted = true;
+            }
+            else{
+                player.getInventory().add(item);
+                System.out.println(item.getName() + " was added to your inventory");
+                counted = true;
+            }
+        }
+
+    }
+    private boolean quit(){
+        running = false;
+    }
+
+    private boolean go(Command command){
+        if (!command.hasTarget()){
+            System.out.println("You must enter a target, go where?");
+        }
+        else{
+            Exit exit = player.getLocation().getExit(command.getTarget());
+            if (exit == null){
+                System.out.println("That path is closed");
+                counted = true;
+            }
+            else if(!exit.canPass(player)){
+                System.out.println("You need a " + exit.getRequiredItem() + " to go that way");
+                counted = true;
+            }
+            else{
+                Location next = exit.getDestination();
+                player.setLocation(next);
+                player.changeEnergy(-MOV_ENERGY);
+                System.out.println(next.describe());
+                counted = true;
+            }
+        }
+    }
+    private help(){
+        System.out.println("Help");
+        System.out.println("The goal is to get to your first class before you're out of energy, moves, or money");
+        System.out.println("Going, taking,dropping,talking, buying, using and waiting each cost one move, even at a failed attempt.");
+        System.out.println("Walking to places also tires you, making you lose " + MOV_ENERGY + " energy");
+        System.out.println("Commands:");
+        System.out.println("go <direction>          direction options: north, east, south, and west. use this command to go in that direction");
+        System.out.println("take <item>             pick up an item and add it to your inventory");
+        System.out.println("drop <item>             put down an item you are carrying");
+        System.out.println("talk <person>           talk to someone in your current location");
+        System.out.println("buy <item>              buy an item from a seller");
+        System.out.println("use <item>              use an item from your inventory");
+        System.out.println("wait                    wait for a while, costs " + WAIT_ENERGY + "energy");
+        System.out.println("think                   hear your own thoughs about this place");
+        System.out.println("look                    describe where you are");
+        System.out.println("inventory               list what you are carrying in your inventory");
+        System.out.println("help                    shows this list");
+        System.out.println("quit                    ends the game, your changes will not be saved");
+    }
+    private boolean look(){
+        System.out.println(player.getLocation().describe());
+    }
+    private boolean showInventory (){
+        System.out.println(player.getInventory().describe());
+    }
+
+    private boolean drop (Command command){
+        if (!command.hasTarget()){
+            System.out.println("You must enter a target, drop what?");
+        }
+        else{
+            Item item = findItem(command.getTarget());
+            if (item == null){
+                System.out.println("There is no " + command.getTarget() + " in your inventory");
+                counted = true;
+            }
+            else if(!item.canDrop()){
+                System.out.println("You cannot drop important documents");
+                counted = true;
+            }
+            else{
+                player.getInventory().remove(item.getName());
+                player.getLocation().addItem(item);
+                System.out.println(item.getName() + " was removed from your inventory");
+                counted = true;
+            }
+        }
+    }
+    private boolean talk(Comand comand) {
+        if (!command.hasTarget()) {
+            System.out.println("You must enter a target, talk to who?");
+        } else {
+            Person person = findPerson(command.getTarget());
+            if (person == null) {
+                System.out.println("There is no " + command.getTarget() + " here");
+                counted = true;
+            } else {
+                System.out.println(person.interact(player));
+                counted = true;
+            }
+        }
+    }
+    private boolean buy(Command command) {
+        if (!command.hasTarget()){
+            System.out.println("You must enter a target, buy what?");
+        }
+        else{
+            Seller seller = findSeller(command.getTarget());
+            if (seller == null){
+                System.out.println("Nobody here sells " + command.getTarget());
+                counted = true;
+            }
+            else {
+                System.out.println(seller.buy(player));
+                counted = true;
+            }
+        }
+    }
+
+    private boolean use (Command command){
+        if (!command.hasTarget()){
+            System.out.println("You must enter a target, use what?");
+        }
+        else{
+            Item item = findItem(command.getTarget());
+            if (item == null){
+                System.out.println("There is no " + command.getTarget() + " in your inventory");
+                counted = true;
+            }
+            else{
+                System.out.println(item.use(player));
+                counted = true;
+            }
+        }
+    }
+
+    private boolean waitTurn() {   //since there is alrdy a built in wait function in java
+        player.changeEnergy(-WAIT_ENERGY);
+        System.out.println("You wait for a while. You lost" + WAIT_ENERGY + " energy");
+        counted = true;
+    }
+
     private void handle(Command command){
         boolean counted = false;
         switch(command.getWord()){ //need to put what happens for each case in the CommandWord enum
             case QUIT -> {
-                running = false;
+                quit();
             }
             case UNKNOWN ->{
                 System.out.println("Unknown command");
             }
             case GO -> {
-                if (!command.hasTarget()){
-                    System.out.println("You must enter a target, go where?");
-                }
-                else{
-                    Exit exit = player.getLocation().getExit(command.getTarget());
-                    if (exit == null){
-                        System.out.println("That path is closed");
-                        counted = true;
-                    }
-                    else if(!exit.canPass(player)){
-                        System.out.println("You need a " + exit.getRequiredItem() + " to go that way");
-                        counted = true;
-                    }
-                    else{
-                        Location next = exit.getDestination();
-                        player.setLocation(next);
-                        player.changeEnergy(-MOV_ENERGY);
-                        System.out.println(next.describe());
-                        counted = true;
-                    }
-                }
+                counted = go(command);
+
             }
             case HELP -> {
-                System.out.println("Help");
-                System.out.println("The goal is to get to your first class before you're out of energy, moves, or money");
-                System.out.println("Going, taking, dropping, talking, buying, using and waiting each cost one move, even at a failed attempt.");
-                System.out.println("Walking to places also tires you, making you lose " + MOV_ENERGY + " energy");
-                System.out.println("Commands:");
-                System.out.println("go <direction>          direction options: north, east, south, and west. use this command to go in that direction");
-                System.out.println("take <item>             pick up an item and add it to your inventory");
-                System.out.println("drop <item>             put down an item you are carrying");
-                System.out.println("talk <person>           talk to someone in your current location");
-                System.out.println("buy <item>              buy an item from a seller");
-                System.out.println("use <item>              use an item from your inventory");
-                System.out.println("wait                    wait for a while, costs " + WAIT_ENERGY + " energy");
-                System.out.println("think                   hear your own thoughts about this place");
-                System.out.println("look                    describe where you are");
-                System.out.println("inventory               list what you are carrying in your inventory");
-                System.out.println("help                    shows this list");
-                System.out.println("quit                    ends the game, your changes will not be saved");
+                help();
+
             }
             case LOOK ->{
-                System.out.println(player.getLocation().describe());
+                look(command);
+
             }
             case INVENTORY ->{
-                System.out.println(player.getInventory().describe());
+                showInventory();
             }
             case TAKE -> {
-                if (!command.hasTarget()){
-                    System.out.println("You must enter a target, take what?");
-                }
-                else{
-                    Item item = player.getLocation().removeItem(command.getTarget());
-                    if (item == null){
-                        System.out.println("There is no " + command.getTarget() + " here");
-                        counted = true;
-                    }
-                    else{
-                        player.getInventory().add(item);
-                        System.out.println(item.getName() + " was added to your inventory");
-                        counted = true;
-                    }
-                }
+                counted = take(command);
+
             }
             case DROP -> {
-                if (!command.hasTarget()){
-                    System.out.println("You must enter a target, drop what?");
-                }
-                else{
-                    Item item = findItem(command.getTarget());
-                    if (item == null){
-                        System.out.println("There is no " + command.getTarget() + " in your inventory");
-                        counted = true;
-                    }
-                    else if(!item.canDrop()){
-                        System.out.println("You cannot drop important documents");
-                        counted = true;
-                        }
-                        else{
-                            player.getInventory().remove(item.getName());
-                            player.getLocation().addItem(item);
-                            System.out.println(item.getName() + " was removed from your inventory");
-                            counted = true;
-                        }
-                }
+                counted = drop(command);
+
             }
             case TALK -> {
-                if (!command.hasTarget()){
-                    System.out.println("You must enter a target, talk to who?");
-                }
-                else{
-                    Person person = findPerson(command.getTarget());
-                    if (person == null){
-                        System.out.println("There is no " + command.getTarget() + " here");
-                        counted = true;
-                    }
-                    else{
-                        System.out.println(person.interact(player));
-                        counted = true;
-                    }
-                }
+                counted = talk(command);
+
+            }
+
+            case USE -> {
+                counted = use(command);
             }
             case BUY -> {
-                if (!command.hasTarget()){
-                    System.out.println("You must enter a target, buy what?");
-                }
-                else{
-                    Seller seller = findSeller(command.getTarget());
-                    if (seller == null){
-                        System.out.println("Nobody here sells " + command.getTarget());
-                        counted = true;
-                    }
-                    else {
-                        System.out.println(seller.buy(player));
-                        counted = true;
-                    }
-                }
-            }
-            case USE -> {
-                if (!command.hasTarget()){
-                    System.out.println("You must enter a target, use what?");
-                }
-                else{
-                    Item item = findItem(command.getTarget());
-                    if (item == null){
-                        System.out.println("There is no " + command.getTarget() + " in your inventory");
-                        counted = true;
-                    }
-                    else{
-                        System.out.println(item.use(player));
-                        counted = true;
-                    }
-                }
+                counted = buy(command);
             }
             case WAIT -> {
-                player.changeEnergy(-WAIT_ENERGY);
-                System.out.println("You wait for a while. You lost " + WAIT_ENERGY + " energy");
-                counted = true;
+                waitTurn();
+
             }
             case THINK -> {
                 System.out.println(player.getLocation().getThought());
