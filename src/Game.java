@@ -1,22 +1,30 @@
 import java.util.Scanner;
 
-/*
-runs the game, reads what the player types, carries our each command and decides when the game ends
+/**
+runs the game, reads what the player types, carries out each command and decides when the game ends
 @author Lama Farhat
  */
 public class Game{
-    private static final int MAX_MOVES = 50; //nb of moves the player has to reach the goal
-    private static final int MOV_ENERGY = 3; //energy lost each time the player moves
-    private static final int WAIT_ENERGY = 10; //energy lost each time the player waits
+    /**nb of moves the player has to reach the goal */
+    private static final int MAX_MOVES = 50;
+    /** energy lost each time the player moves */
+    private static final int MOV_ENERGY = 3;
+    /** energy lost each time the player waits */
+    private static final int WAIT_ENERGY = 10;
 
-    private Player player; // the player, their location, inventory, money and energy
-    private CommandParser parser; // turns the input into commands
-    private Location goal ; // the location the player has to reach to win the game
-    private int moves = 0; //nb of moves so far, initially 0
-    private boolean running = true; // true while game is going on, changed to false when player wins, loses or quits
+    /** the player, their location, inventory, money and energy */
+    private Player player;
+    /** turns the input into commands*/
+    private CommandParser parser;
+    /**  the location the player has to reach to win the game */
+    private Location goal ;
+    /** number of moves so far, initially 0 */
+    private int moves = 0;
+    /** true while game is going on, changed to false when player wins, loses or quits */
+    private boolean running = true;
 
 
-    /*
+    /**
     creates a new game, building the world and placing the player at the starting location
     player also has their starting location, and their goal gets set
      */
@@ -28,11 +36,11 @@ public class Game{
         goal = world.getGoalLocation();
     }
 
-    /*
+    /**
     checks if command has a target, and tells the player if it does not
     @param command -> the command the player typed as input
     @param question -> the question based on each case that shows the user what the target is missing, e.g: "go where?" where go is the command
-    @return true -> if the command has a target, otherwise returns fakse
+    @return true -> if the command has a target, otherwise returns false
      */
     private boolean checkTarget(Command command, String question){
         if (!command.hasTarget()){
@@ -42,7 +50,7 @@ public class Game{
         return true;
     }
 
-    /*
+    /**
     takes item from current location and places it in the inventory
     @param command -> the command, the target is the name of the item
     @return true -> if the action costs a move, false if no item was picked up
@@ -65,12 +73,12 @@ public class Game{
             }
         }
 
-
-    private void quit(){ //Ends the game
+    /** Ends the game */
+    private void quit(){
         running = false;
     }
 
-    /*
+    /**
     moves the player to the targeted location (through an exit)
     if the exit exists, player moves to targeted location, player loses energy
 
@@ -101,7 +109,8 @@ public class Game{
             }
         }
 
-    private void help(){ //prints the goal, rules, and list of commands
+        /** prints the goal, rules, and list of commands */
+    private void help(){
         System.out.println("Help");
         System.out.println("The goal is to get to your first class before you're out of energy, moves, or money");
         System.out.println("Going, taking, dropping, talking, buying, using and waiting each cost one move, even at a failed attempt.");
@@ -121,16 +130,16 @@ public class Game{
         System.out.println("quit                    ends the game, your changes will not be saved");
     }
 
-    //prints description of current location
+    /** prints description of current location */
     private void look(){
         System.out.println(player.getLocation().describe());
     }
-    //prints the items in the inventory
+    /** prints the items in the inventory */
     private void showInventory (){
         System.out.println(player.getInventory().describe());
     }
 
-    /*
+    /**
     moves item from ivnventory to current location. Not all items can be dropped, e.g: documents
     @param commad -> the command, with the items name as the target
     @return -> true if the actio costs a move, false if no item was given
@@ -158,7 +167,7 @@ public class Game{
             }
         }
 
-        /*
+        /**
         talks to a person in the current location
         @param command -> the command, with the persons name as the target
         @return true -> if actions costs a move, false if no person was given
@@ -178,7 +187,7 @@ public class Game{
             }
         }
 
-    /*
+    /**
     buys an item from a seller in the current location
     @param command -> the command with the items name as the target
     @return true -> if actions costs a move, false if no item was given
@@ -201,7 +210,7 @@ public class Game{
         }
 
 
-    /*
+    /**
     uses an item from the inventory
     @param command -> the command with the items name as the target
     @return true -> if actions costs a move, false if item doesn't exist in inventory/cannot be used
@@ -223,7 +232,7 @@ public class Game{
         }
 
 
-    /*
+    /**
     waits for a while, costing energy
     @return -> always true since waiting costs a move
      */
@@ -233,7 +242,7 @@ public class Game{
         return true;
     }
 
-    /*
+    /**
     carries out a command, if command is counted as a move it counts it and prints the player's stats.
     @param command -> the command to carry out
      */
@@ -299,7 +308,7 @@ public class Game{
             System.out.println("Moves: " + moves + "/" + MAX_MOVES);
         }
     }
-    /*
+    /**
     finds a person in the current location using its name
     ignores upper and lower case, so it catches that its the same name even if the letters dont match in their cases
 
@@ -315,7 +324,7 @@ public class Game{
             return null;
 
     }
-    /*
+    /**
     finds an item present in the inventory by name, also ignoring the upper and lower case
 
     @param name -> the item's name
@@ -330,7 +339,7 @@ public class Game{
         return null;
     }
 
-    /*
+    /**
     finds a seller in the current location that sells a specific item
     @param itemName -> the name of the item to buy
     @return -> the seller, or null if nobody sells it
@@ -344,7 +353,7 @@ public class Game{
         return null;
     }
 
-    /*
+    /**
     starts game and keeps reading the user input until game ends
      */
     public void play(){
@@ -364,7 +373,7 @@ public class Game{
         }
     }
 
-    /*
+    /**
     ends the game with a loss and tells the player the reason
     @param reason -> the reason the player lost
      */
@@ -373,7 +382,7 @@ public class Game{
         System.out.println("You decide to go back home...at least you gave Belgium a try");
         running = false;
     }
-    /*
+    /**
     checks if the game is over: the win, the energy, the money and the moves
     if the player quit, just prints a goodbye
      */

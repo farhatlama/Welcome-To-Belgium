@@ -1,4 +1,4 @@
-/*
+/**
 starts the game
 @author Lama Farhat
  */

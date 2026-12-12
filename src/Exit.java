@@ -1,15 +1,17 @@
-/*
-a pathway our of current location, leading to another location
+/**
+a pathway out of current location, leading to another location
 an exit can be locked, the player would need a certain item to unlock it
 
 @author Lama Farhat
  */
 public class Exit {
-    private Location destination; // the location the exit leads to
-    private String requiredItem; // the namee of the item/acccess needed to use this exit. null if nothing is needed
+   /** the location the exit leads to */
+    private Location destination;
+    /** the name of the item/access needed to use this exit. null if nothing is needed */
+    private String requiredItem;
 
-    /*
-    created an exit to a location
+    /**
+    creates an exit to a location
 
     @param destination -> the location the exit leads to
     @param requiredItem -> item/access needed, null if nothing is needed
@@ -18,7 +20,7 @@ public class Exit {
         this.destination = destination;
         this.requiredItem = requiredItem;
     }
-    /*
+    /**
     return the location exit leads to
     @return the destination
      */
@@ -27,7 +29,7 @@ public class Exit {
         return destination;
     }
 
-    /*
+    /**
     returns what is needed to use this exit
     @return the name of the required item/access, null if nothing is needed
      */
@@ -35,7 +37,7 @@ public class Exit {
         return requiredItem;
     }
 
-    /*
+    /**
     checks whether the player can use this exit
     the player can pass is nothing is needed, or if they carry the required item/pass
 

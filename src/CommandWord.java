@@ -1,4 +1,4 @@
-/*
+/**
 the commands the game understands
 @author Lama Farhat
  */
@@ -19,7 +19,7 @@ public enum CommandWord { //list of commands the game understands
     UNKNOWN;
 
 
-    /*
+    /**
     finds the command word that matches the input, ignores upper and lower case
     @param s the word the player types as the command
     @return the matching command word, or unknown if none match
