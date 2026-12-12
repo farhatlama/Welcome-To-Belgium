@@ -23,13 +23,15 @@ public class Command {
     }
 
     /**
+     returns the command word
     @return the command word
      */
     public CommandWord getWord() {
         return word;
     }
     /**
-    returns the target, or null if there is no target
+     * returns the target of the command
+    @return the target, or null if there is no target
      */
     public String getTarget() {
         return target;

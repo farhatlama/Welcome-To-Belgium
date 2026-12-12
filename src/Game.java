@@ -141,7 +141,7 @@ public class Game{
 
     /**
     moves item from ivnventory to current location. Not all items can be dropped, e.g: documents
-    @param commad -> the command, with the items name as the target
+    @param command -> the command, with the items name as the target
     @return -> true if the actio costs a move, false if no item was given
      */
 

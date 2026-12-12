@@ -3,7 +3,11 @@ starts the game
 @author Lama Farhat
  */
 
-public class Main { //creates game and starts it
+/**
+ * creates the game and starts it
+ * @param args not used
+ */
+public class Main {
 
     public static void main(String[] args) {
         new Game().play();

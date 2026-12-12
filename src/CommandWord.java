@@ -4,18 +4,31 @@ the commands the game understands
  */
 
 public enum CommandWord { //list of commands the game understands
-    GO, //move in a direction
-    LOOK, //describe the current location
-    TAKE, //pick up item and adds it to inventory
-    DROP, // drops item from inventory
-    INVENTORY, //lists of items in the inventory ; what the player is carrying
-    TALK, // talk to a person
-    BUY , //buy item from a seller
-    USE , //use item from inventory
-    WAIT , //wait for a while
-    THINK , //show the player's thoughts about the current location
-    HELP, //shows the goal, rules and commands
-    QUIT, //ends the game
+    /** move in a direction */
+    GO,
+    /** describe the current location */
+    LOOK,
+    /** pick up item and adds it to inventory */
+    TAKE,
+    /** drops item from inventory */
+    DROP,
+    /** lists of items in the inventory ; what the player is carrying */
+    INVENTORY,
+    /** talk to a person */
+    TALK,
+    /** buy item from a seller */
+    BUY ,
+    /** use item from inventory */
+    USE ,
+    /** wait for a while */
+    WAIT ,
+    /** show the player's thoughts about the current location */
+    THINK ,
+    /** shows the goal, rules and commands */
+    HELP,
+    /** ends the game */
+    QUIT,
+    /** unknown */
     UNKNOWN;
 
 
