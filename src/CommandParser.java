@@ -1,8 +1,18 @@
+/*
+turns the line the player typed into a command
+
+@author Lama Farhat
+ */
 public class CommandParser {
 
     /*
-    @param userinput, @return
+    splits the player's input into command word and a target
+    extra spaces or upper and lower case don't matter
+
+    @param userinput -> the line the user typed in
+    @return the command, with UNKOWN as its word if the first word is not a known command
      */
+
     public Command parse(String userinput) {
 
         String[] words = userinput.trim().split("\\s+", 2);
