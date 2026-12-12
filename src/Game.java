@@ -29,7 +29,7 @@ public class Game{
     }
 
     private boolean take (Command command){
-        if (!checkTarget(command, "take what")){
+        if (!checkTarget(command, "take what?")){
             return false;
         }
         else{
@@ -51,10 +51,10 @@ public class Game{
     }
 
     private boolean go(Command command){
-        if (!checkTarget(command, "go where")){
+        if (!checkTarget(command, "go where?")){
             return false;
         }
-        else{
+
             Exit exit = player.getLocation().getExit(command.getTarget());
             if (exit == null){
                 System.out.println("That path is closed");
@@ -72,7 +72,7 @@ public class Game{
                 return true;
             }
         }
-    }
+
     private void help(){
         System.out.println("Help");
         System.out.println("The goal is to get to your first class before you're out of energy, moves, or money");
@@ -103,7 +103,7 @@ public class Game{
         if (!checkTarget(command, "drop what?")){
             return  false;
         }
-        else{
+
             Item item = findItem(command.getTarget());
             if (item == null){
                 System.out.println("There is no " + command.getTarget() + " in your inventory");
@@ -120,11 +120,12 @@ public class Game{
                 return true;
             }
         }
-    }
+
     private boolean talk(Command command) {
         if (!checkTarget(command, "talk to who?")){
             return  false;
-        } else {
+        }
+
             Person person = findPerson(command.getTarget());
             if (person == null) {
                 System.out.println("There is no " + command.getTarget() + " here");
@@ -134,12 +135,12 @@ public class Game{
                 return true;
             }
         }
-    }
+
     private boolean buy(Command command) {
-        if (!checkTarget(command, "by what?")){
+        if (!checkTarget(command, "buy what?")){
             return  false;
         }
-        else{
+
             Seller seller = findSeller(command.getTarget());
             if (seller == null){
                 System.out.println("Nobody here sells " + command.getTarget());
@@ -150,13 +151,13 @@ public class Game{
                 return true;
             }
         }
-    }
+
 
     private boolean use (Command command){
         if (!checkTarget(command, "use what?")){
             return  false;
         }
-        else{
+
             Item item = findItem(command.getTarget());
             if (item == null){
                 System.out.println("There is no " + command.getTarget() + " in your inventory");
@@ -167,7 +168,7 @@ public class Game{
                 return true;
             }
         }
-    }
+
 
     private boolean waitTurn() {   //since there is alrdy a built in wait function in java
         player.changeEnergy(-WAIT_ENERGY);
