@@ -227,9 +227,7 @@ public class Game{
                 System.out.println(player.getLocation().getThought());
             }
 
-            default ->{
-                System.out.println("Not known yet");
-            }
+
 
         }
         if (counted){
@@ -240,9 +238,9 @@ public class Game{
         }
     }
     private Person findPerson(String name) { //looks for someone with that name in the current location
-        for (Person p : player.getLocation().getPeople()) {
-            if (p.getName().equalsIgnoreCase(name)) {
-                return p;
+        for (Person person : player.getLocation().getPeople()) {
+            if (person.getName().equalsIgnoreCase(name)) {
+                return person;
             }
         }
             return null;
@@ -258,9 +256,9 @@ public class Game{
     }
 
     private Seller findSeller(String itemName){ //finds a seller who sells that item
-        for (Person p : player.getLocation().getPeople()) {
-            if (p instanceof Seller s && s.sells(itemName)) {
-                return s;
+        for (Person person : player.getLocation().getPeople()) {
+            if (p instanceof Seller seller && seller.sells(itemName)) {
+                return seller;
             }
         }
         return null;
@@ -276,8 +274,8 @@ public class Game{
             if (!scanner.hasNextLine()) {
                 break;
             }
-            String command = scanner.nextLine();
-            Command cmd = parser.parse(command);
+            String input = scanner.nextLine();
+            Command command = parser.parse(command);
             handle(cmd);
             checkEnd();
         }
@@ -286,6 +284,7 @@ public class Game{
     private void lose(String reason){
         System.out.println(reason);
         System.out.println("You decide to go back home...at least you gave Belgium a try");
+        running = false;
     }
     private void checkEnd(){
         if (!running){
@@ -301,15 +300,15 @@ public class Game{
         }
         else if (player.getEnergy() <= 0){
             lose("You are exhausted and cannot continue the adventure");
-            running = false;
+
         }
         else if(player.isBroke()){
             lose("You are out of money, you are too broke to continue");
-            running = false;
+
         }
         else if(moves >= MAX_MOVES){
             lose("You ran out of time, class has already started");
-            running = false;
+
         }
     }
 }
