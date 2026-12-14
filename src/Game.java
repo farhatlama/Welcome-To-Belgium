@@ -1,5 +1,5 @@
 import java.util.Scanner;
-
+import java.util.Random;
 /**
 runs the game, reads what the player types, carries out each command and decides when the game ends
 @author Lama Farhat
@@ -10,7 +10,7 @@ public class Game{
     /** energy lost each time the player moves */
     private static final int MOV_ENERGY = 3;
     /** energy lost each time the player waits */
-    private static final int WAIT_ENERGY = 10;
+    private static final int WAIT_ENERGY = 5;
 
     /** the player, their location, inventory, money and energy */
     private Player player;
@@ -22,7 +22,8 @@ public class Game{
     private int moves = 0;
     /** true while game is going on, changed to false when player wins, loses or quits */
     private boolean running = true;
-
+    /** decides when train/metro lines go on strike*/
+    private StrikeManager strikes;
 
     /**
     creates a new game, building the world and placing the player at the starting location
@@ -32,6 +33,7 @@ public class Game{
         WorldBuilder world = new WorldBuilder();
         player = new Player(world.getStartLocation());
         parser = new CommandParser();
+        strikes = new StrikeManager(world.getTransportExits(), new Random());
         world.giveStartingItems(player);
         goal = world.getGoalLocation();
     }
@@ -101,6 +103,10 @@ public class Game{
                 System.out.println("That path is closed");
                 return true;
             }
+            else if (exit.isOnStrike()){
+                System.out.println("The" + exit.getLineName() + " is on strike. You can wait it out.");
+                return true;
+            }
             else if(!exit.canPass(player)){
                 System.out.println("You need a " + exit.getRequiredItem() + " to go that way");
                 return true;
@@ -120,6 +126,7 @@ public class Game{
         System.out.println("The goal is to get to your first class before you're out of energy, moves, or money");
         System.out.println("Going, taking, dropping, talking, buying, using and waiting each cost one move, even at a failed attempt.");
         System.out.println("Walking to places also tires you, making you lose " + MOV_ENERGY + " energy");
+        System.out.println("Trains and metros sometimes go on strike. Waiting a few turns helps.");
         System.out.println("Commands:");
         System.out.println("go <direction>          direction options: north, east, south, and west. use this command to go in that direction");
         System.out.println("take <item>             pick up an item and add it to your inventory");
@@ -308,6 +315,10 @@ public class Game{
         }
         if (counted){
             moves++;
+            String strikeNews = strikes.update();
+            if (strikeNews != null){
+                System.out.println(strikeNews);
+            }
             System.out.println("Money: " + player.getMoney());
             System.out.println("Energy: " + player.getEnergy());
             System.out.println("Moves: " + moves + "/" + MAX_MOVES);
