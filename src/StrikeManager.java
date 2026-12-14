@@ -26,7 +26,7 @@ public class StrikeManager {
 
     /**
      * creates strike manager for the given transport exits
-     * @param transportExits -> train.metro exists that go on strike
+     * @param transportExits -> train/metro exists that go on strike
      * @param random -> where the random numbers come from
      *
      */
@@ -36,6 +36,12 @@ public class StrikeManager {
         this.random = random;
     }
 
+    /**
+     * called once after every move that counts
+     * counts the current strike down or starts a new one if conditions apply
+     *
+     * @return -> a message for the player when a strike starts or ends, null if nothing changed
+     */
     public String update(){
         if (striking != null){
             striking.tick();
@@ -52,7 +58,7 @@ public class StrikeManager {
             int position = random.nextInt(count); // random number between 0 to count-1
             striking = transportExits.get(position); // get exit at that position
             striking.startStrike(STRIKE_LENGTH); //starts strike
-            return "Strike! The " + striking.getLineName() + " is on strike!";
+            return "Warning! The " + striking.getLineName() + " is on strike!";
         }
         return null;
     }
