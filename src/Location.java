@@ -14,7 +14,7 @@ public class Location {
     private final String name;
     private final String description;
     private final String thought;
-    private final Map<String, Exit> exits;
+    private final Map<Direction, Exit> exits;
     private final List<Item> items;
     private final List<Person> people;
 
@@ -69,7 +69,7 @@ public class Location {
      * @param dir the direction of the exit
      * @param loc the destination location
      */
-    public void addExit(String dir, Location loc) {
+    public void addExit(Direction dir, Location loc) {
         addExit(dir, loc, null);
     }
 
@@ -80,9 +80,9 @@ public class Location {
      * @param loc the destination location
      * @param requiredItem the item required to use the exit
      */
-    public void addExit(String dir, Location loc, String requiredItem) {
+    public void addExit(Direction dir, Location loc, String requiredItem) {
 
-        if (dir == null || dir.isBlank()) {
+        if (dir == null) {
             throw new IllegalArgumentException("Direction cannot be empty.");
         }
 
@@ -91,8 +91,7 @@ public class Location {
         }
 
         exits.put(
-                dir.toLowerCase(Locale.ROOT),
-                new Exit(loc, requiredItem)
+                dir, new Exit(loc, requiredItem)
         );
     }
 
@@ -102,13 +101,8 @@ public class Location {
      * @param dir the direction to check
      * @return the exit, or null if no exit exists
      */
-    public Exit getExit(String dir) {
-
-        if (dir == null || dir.isBlank()) {
-            return null;
-        }
-
-        return exits.get(dir.toLowerCase(Locale.ROOT));
+    public Exit getExit(Direction dir) {
+        return exits.get(dir);
     }
 
     /**
@@ -221,9 +215,9 @@ public class Location {
         if (exits.isEmpty()) {
             result.append("No exits available.\n");
         } else {
-            for (String direction : exits.keySet()) {
+            for (Direction direction : exits.keySet()) {
                 result.append("- ")
-                        .append(direction)
+                        .append(direction.name().toLowerCase())
                         .append("\n");
             }
         }

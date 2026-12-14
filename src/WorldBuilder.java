@@ -105,31 +105,31 @@ public class WorldBuilder {
      */
     private void connectLocations() {
 
-        arrivalsHall.addExit("east", baggageDesk);
-        arrivalsHall.addExit("south", airportPlatform, "Suitcase");
+        arrivalsHall.addExit(Direction.EAST, baggageDesk);
+        arrivalsHall.addExit(Direction.SOUTH, airportPlatform, "Suitcase");
 
-        baggageDesk.addExit("west", arrivalsHall);
+        baggageDesk.addExit(Direction.WEST, arrivalsHall);
 
-        airportPlatform.addExit("north", arrivalsHall);
-        airportPlatform.addExit("south", brusselsCentral, "Brussels Central");
+        airportPlatform.addExit(Direction.NORTH, arrivalsHall);
+        airportPlatform.addExit(Direction.SOUTH, brusselsCentral, "Brussels Central");
 
-        brusselsCentral.addExit("north", communeOffice);
-        brusselsCentral.addExit("east", bank);
-        brusselsCentral.addExit("south", metroStation);
-        brusselsCentral.addExit("west", nightShop);
+        brusselsCentral.addExit(Direction.NORTH, communeOffice);
+        brusselsCentral.addExit(Direction.EAST, bank);
+        brusselsCentral.addExit(Direction.SOUTH, metroStation);
+        brusselsCentral.addExit(Direction.WEST, nightShop);
 
-        communeOffice.addExit("south", brusselsCentral);
-        bank.addExit("west", brusselsCentral);
-        nightShop.addExit("east", brusselsCentral);
+        communeOffice.addExit(Direction.SOUTH, brusselsCentral);
+        bank.addExit(Direction.WEST, brusselsCentral);
+        nightShop.addExit(Direction.EAST, brusselsCentral);
 
-        metroStation.addExit("north", brusselsCentral);
-        metroStation.addExit("east", studentFlat, "Metro");
-        metroStation.addExit("south", campus, "Metro");
+        metroStation.addExit(Direction.NORTH, brusselsCentral);
+        metroStation.addExit(Direction.EAST, studentFlat, "Metro");
+        metroStation.addExit(Direction.SOUTH, campus, "Metro");
 
-        studentFlat.addExit("west", metroStation);
+        studentFlat.addExit(Direction.WEST, metroStation);
 
-        campus.addExit("north", metroStation);
-        campus.addExit("east", lectureHall, "Residence Card");
+        campus.addExit(Direction.NORTH, metroStation);
+        campus.addExit(Direction.EAST, lectureHall, "Residence Card");
     }
 
     /**

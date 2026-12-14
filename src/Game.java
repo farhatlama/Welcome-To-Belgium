@@ -91,7 +91,12 @@ public class Game{
             return false;
         }
 
-            Exit exit = player.getLocation().getExit(command.getTarget());
+            Direction direction = Direction.fromString(command.getTarget()); //checking if the input is one of the directions and converting it
+            if (direction == null){
+                System.out.println("That's not a direction. Try north, east, south or west. " );
+                return false;
+            }
+            Exit exit = player.getLocation().getExit(direction);
             if (exit == null){
                 System.out.println("That path is closed");
                 return true;
