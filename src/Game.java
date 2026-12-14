@@ -104,7 +104,7 @@ public class Game{
                 return true;
             }
             else if (exit.isOnStrike()){
-                System.out.println("The" + exit.getLineName() + " is on strike. You can wait it out.");
+                System.out.println("The " + exit.getLineName() + " is on strike. You can wait it out.");
                 return true;
             }
             else if(!exit.canPass(player)){
@@ -250,7 +250,7 @@ public class Game{
      */
     private boolean waitTurn() {   //since there is already a built in wait function in java
         player.changeEnergy(-WAIT_ENERGY);
-        System.out.println("You wait for a while. You lost " + WAIT_ENERGY + " energy");
+        System.out.println("You wait for a while. You lost " + WAIT_ENERGY + "  energy");
         return true;
     }
 
