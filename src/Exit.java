@@ -16,9 +16,9 @@ public class Exit {
 
     /**
      *creates an exit to a location
-     * @param destination
-     * @param requiredItem
-     * @param lineName
+     * @param destination -> location user is going to
+     * @param requiredItem -> item required to get to the destination
+     * @param lineName -> name of metro line/train, null for walking exits
      */
     public Exit(Location destination, String requiredItem, String lineName) {
         this.destination = destination;
@@ -40,7 +40,7 @@ public class Exit {
 
     /**
      * getting the lineName
-     * @return
+     * @return -> returning the line name
      */
     public String getLineName() {
         return lineName;
@@ -48,18 +48,18 @@ public class Exit {
 
     /**
      * starts a strike
-     * @param turns
+     * @param turns ->
      */
 
     public void startStrike(int turns) {
-        strikeState = turns
-        ;
+        strikeState = turns;
     }
 
     /**
      * checking if the line is on strike
-     * @return
+     * @return -> returns true if the line is on strike and false if it is not
      */
+
     public boolean isOnStrike() {
         if (strikeState > 0){
             return true;
@@ -68,7 +68,7 @@ public class Exit {
     }
 
     /**
-     *
+     * if strike is on, it decreases the strikestate until strike ends (strikeState becomes 0)
      */
     public void tick(){
         if (strikeState > 0){
