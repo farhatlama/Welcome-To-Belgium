@@ -2,7 +2,14 @@
  * the four directions the player can move in
  */
 public enum Direction {
-    NORTH, EAST, SOUTH, WEST;
+    /** moves north*/
+    NORTH,
+    /** moves east*/
+    EAST,
+    /** moves south*/
+    SOUTH,
+    /** moves west*/
+    WEST;
 
 
 /**

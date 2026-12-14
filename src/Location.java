@@ -1,9 +1,6 @@
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
+import java.util.EnumMap;
 
 /**
  * Represents a location in the game world.
@@ -46,7 +43,7 @@ public class Location {
         this.description = description;
         this.thought = thought;
 
-        this.exits = new HashMap<>();
+        this.exits = new EnumMap<>(Direction.class);
         this.items = new ArrayList<>();
         this.people = new ArrayList<>();
     }
