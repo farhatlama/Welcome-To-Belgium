@@ -48,7 +48,7 @@ public class Exit {
 
     /**
      * starts a strike
-     * @param turns ->
+     * @param turns -> hhow many moves the strike lasts
      */
 
     public void startStrike(int turns) {
