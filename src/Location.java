@@ -78,6 +78,18 @@ public class Location {
      * @param requiredItem the item required to use the exit
      */
     public void addExit(Direction dir, Location loc, String requiredItem) {
+        addExit(dir, loc, requiredItem, null);
+    }
+
+    /**
+     * Adds an exit to another location with an optional item requirement.
+     *
+     * @param dir the direction of the exit
+     * @param loc the destination location
+     * @param requiredItem the item required to use the exit, null if nothing is needed
+     * @param lineName the train or metro line, or null for walking exits
+     */
+    public void addExit(Direction dir, Location loc, String requiredItem, String lineName) {
 
         if (dir == null) {
             throw new IllegalArgumentException("Direction cannot be empty.");
@@ -88,7 +100,7 @@ public class Location {
         }
 
         exits.put(
-                dir, new Exit(loc, requiredItem)
+                dir, new Exit(loc, requiredItem,  lineName)
         );
     }
 
