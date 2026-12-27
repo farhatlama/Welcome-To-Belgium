@@ -86,7 +86,12 @@ public class Seller extends Person {
             return getName() + ": Nothing is available for sale.";
         }
 
-        if (!player.spend(price)) {
+        if (stock instanceof Pass
+                && player.getInventory().has(stock.getName())) {
+            return getName() + ": You already have " + stock.getName() + ".";
+        }
+
+        if (!player.spendFor(price, stock.getName())) {
             return getName() + ": You don't have enough money.";
         }
 

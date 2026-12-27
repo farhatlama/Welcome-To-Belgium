@@ -21,7 +21,7 @@ public class ScammerTest {
         System.out.println(kevin.interact(player));
         System.out.println("Money: EUR " + player.getMoney());
 
-        // TEST 2: Second interaction - Kevin takes €50
+        // TEST 2: Second interaction - Kevin takes EUR 50
         System.out.println("\nTEST 2: Second interaction");
         System.out.println(kevin.interact(player));
         System.out.println("Money: EUR " + player.getMoney());

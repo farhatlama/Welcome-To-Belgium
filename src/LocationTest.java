@@ -6,7 +6,7 @@ public class LocationTest {
         Location airport = new Location("Airport", "International airport");
         Location station = new Location("Station", "Train station");
 
-        Item passport = new Item("Passport", "Travel document");
+        Item passport = new Document("Passport", "Travel document");
 
         // TEST 1: Get location name
         System.out.println("TEST 1: " + airport.getName());

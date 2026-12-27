@@ -34,9 +34,9 @@ public class WorldBuilderInteractionTest {
         Location airportPlatform = world.getAirportPlatform();
         Person ticketMachine = airportPlatform.getPeople().get(0);
 
-        System.out.println("Money before purchase: €" + player.getMoney());
+        System.out.println("Money before purchase: EUR " + player.getMoney());
         System.out.println(ticketMachine.interact(player));
-        System.out.println("Money after purchase: €" + player.getMoney());
+        System.out.println("Money after purchase: EUR " + player.getMoney());
 
         System.out.println("Has Train Ticket: "
                 + player.getInventory().has("Train Ticket"));
@@ -61,7 +61,7 @@ public class WorldBuilderInteractionTest {
         Location bank = world.getBank();
         Person banker = bank.getPeople().get(0);
 
-        System.out.println("Money before interaction: €" + player.getMoney());
+        System.out.println("Money before interaction: EUR " + player.getMoney());
         System.out.println(banker.interact(player));
 
         System.out.println("Has Attestation: "
@@ -104,9 +104,9 @@ public class WorldBuilderInteractionTest {
         Location metroStation = world.getMetroStation();
         Person metroMachine = metroStation.getPeople().get(0);
 
-        System.out.println("Money before purchase: €" + player.getMoney());
+        System.out.println("Money before purchase: EUR " + player.getMoney());
         System.out.println(metroMachine.interact(player));
-        System.out.println("Money after purchase: €" + player.getMoney());
+        System.out.println("Money after purchase: EUR " + player.getMoney());
 
         System.out.println("Has MOBIB: "
                 + player.getInventory().has("MOBIB"));
@@ -117,9 +117,9 @@ public class WorldBuilderInteractionTest {
         Location nightShop = world.getNightShop();
         Person shopOwner = nightShop.getPeople().get(0);
 
-        System.out.println("Money before purchase: €" + player.getMoney());
+        System.out.println("Money before purchase: EUR " + player.getMoney());
         System.out.println(shopOwner.interact(player));
-        System.out.println("Money after purchase: €" + player.getMoney());
+        System.out.println("Money after purchase: EUR " + player.getMoney());
 
         System.out.println("Has Waffle: "
                 + player.getInventory().has("Waffle"));
@@ -146,19 +146,19 @@ public class WorldBuilderInteractionTest {
         Location central = world.getBrusselsCentral();
         Person kevin = central.getPeople().get(0);
 
-        System.out.println("Money before talking: €" + player.getMoney());
+        System.out.println("Money before talking: EUR " + player.getMoney());
 
         System.out.println("\nFirst interaction:");
         System.out.println(kevin.interact(player));
-        System.out.println("Money after first interaction: €" + player.getMoney());
+        System.out.println("Money after first interaction: EUR " + player.getMoney());
 
         System.out.println("\nSecond interaction:");
         System.out.println(kevin.interact(player));
-        System.out.println("Money after second interaction: €" + player.getMoney());
+        System.out.println("Money after second interaction: EUR " + player.getMoney());
 
         System.out.println("\nThird interaction:");
         System.out.println(kevin.interact(player));
-        System.out.println("Money after third interaction: €" + player.getMoney());
+        System.out.println("Money after third interaction: EUR " + player.getMoney());
 
         // Test 11: Coffee
         System.out.println("\n--- Test 11: Coffee ---");
@@ -228,7 +228,7 @@ public class WorldBuilderInteractionTest {
                 + suitcaseExit.canPass(exitTestPlayer));
 
         exitTestPlayer.getInventory().add(
-                new Item("Suitcase", "A travel suitcase.")
+                new Document("Suitcase", "A travel suitcase.")
         );
 
         System.out.println("With Suitcase: "
@@ -242,7 +242,7 @@ public class WorldBuilderInteractionTest {
                 + trainExit.canPass(exitTestPlayer));
 
         exitTestPlayer.getInventory().add(
-                new Item("Train Ticket", "A train ticket.")
+                new Pass("Train Ticket", "A train ticket.", "Brussels Central")
         );
 
         System.out.println("With Train Ticket: "
@@ -256,7 +256,7 @@ public class WorldBuilderInteractionTest {
                 + metroExit.canPass(exitTestPlayer));
 
         exitTestPlayer.getInventory().add(
-                new Item("MOBIB", "A public transport pass.")
+                new Pass("MOBIB", "A public transport pass.", "Metro")
         );
 
         System.out.println("With MOBIB: "
@@ -270,7 +270,7 @@ public class WorldBuilderInteractionTest {
                 + lectureExit.canPass(exitTestPlayer));
 
         exitTestPlayer.getInventory().add(
-                new Item("Residence Card", "A residence card.")
+                new Document("Residence Card", "A residence card.")
         );
 
         System.out.println("With Residence Card: "

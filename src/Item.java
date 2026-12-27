@@ -2,7 +2,7 @@
 /**
  * Represents an item that the player can collect in the game.
  */
-public class Item {
+public abstract class Item {
 
     private final String name;
     private final String description;
@@ -28,17 +28,9 @@ public class Item {
         return description;
     }
 
-    public String use(Player player) {
-        if (player == null) {
-            throw new IllegalArgumentException("Player cannot be null.");
-        }
+    public abstract String use(Player player);
 
-        return "You cannot use " + name + ".";
-    }
-
-    public Item copy() {
-        return new Item(name, description);
-    }
+    public abstract Item copy();
 
     public boolean allowsAccess(String destination) {
         return false;

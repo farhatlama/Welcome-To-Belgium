@@ -17,7 +17,7 @@ public class WorldBuilderMovementTest {
         System.out.println("Without Suitcase: " + airportExit.canPass(player));
 
         player.getInventory().add(
-                new Item("Suitcase", "A travel suitcase.")
+                new Document("Suitcase", "A travel suitcase.")
         );
 
         System.out.println("With Suitcase: " + airportExit.canPass(player));
@@ -90,7 +90,7 @@ public class WorldBuilderMovementTest {
                 + lectureExit.canPass(player));
 
         player.getInventory().add(
-                new Item("Residence Card", "A residence card.")
+                new Document("Residence Card", "A residence card.")
         );
 
         System.out.println("With Residence Card: "

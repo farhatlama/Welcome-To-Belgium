@@ -11,11 +11,8 @@ public class Player {
     /** Amount of money the player starts with. */
     private static final int START_MONEY = 100;
 
-    /** Minimum amount needed to afford the cheapest item. */
-    private static final int MINIMUM_ITEM_PRICE = 4;
-
     /** The player's current location. */
-    private Location current;
+    private Location currentLocation;
 
     /** The player's inventory. */
     private final Inventory inventory = new Inventory();
@@ -25,6 +22,12 @@ public class Player {
 
     /** The player's current energy. */
     private int energy = MAX_ENERGY;
+
+    /** Essential item and preceding purchase kept affordable. */
+    private String reservedItem;
+    private int reservedAmount;
+    private String prerequisiteItem;
+    private int prerequisiteAmount;
 
     /**
      * Creates a player at the specified starting location.
@@ -36,7 +39,7 @@ public class Player {
         if (start == null) {
             throw new IllegalArgumentException("Starting location cannot be null.");
         }
-        current = start;
+        currentLocation = start;
     }
 
     /**
@@ -45,20 +48,20 @@ public class Player {
      * @return the current location
      */
     public Location getLocation() {
-        return current;
+        return currentLocation;
     }
 
     /**
      * Changes the player's current location.
      *
-     * @param loc the new location
+     * @param location the new location
      * @throws IllegalArgumentException if the location is null
      */
-    public void setLocation(Location loc) {
-        if (loc == null) {
+    public void setLocation(Location location) {
+        if (location == null) {
             throw new IllegalArgumentException("Location cannot be null.");
         }
-        current = loc;
+        currentLocation = location;
     }
 
     /**
@@ -105,7 +108,36 @@ public class Player {
      * @return true if the money was successfully spent, otherwise false
      */
     public boolean spend(int amount) {
+        return spendFor(amount, null);
+    }
+
+    /**
+     * Spends money while accounting for the item being purchased.
+     *
+     * @param amount the amount to spend
+     * @param purchasedItemName the item being purchased, or null
+     * @return true if the purchase is affordable and the spending succeeded
+     */
+    public boolean spendFor(int amount, String purchasedItemName) {
         if (amount < 0 || amount > money) {
+            return false;
+        }
+
+        int remaining = money - amount;
+        int requiredReserve = 0;
+        if (reservedItem != null && !inventory.has(reservedItem)
+                && !reservedItem.equalsIgnoreCase(purchasedItemName == null
+                ? "" : purchasedItemName.trim())) {
+            requiredReserve = reservedAmount;
+            if (prerequisiteItem != null
+                    && !inventory.has(prerequisiteItem)
+                    && !prerequisiteItem.equalsIgnoreCase(
+                    purchasedItemName == null
+                            ? "" : purchasedItemName.trim())) {
+                requiredReserve += prerequisiteAmount;
+            }
+        }
+        if (remaining < requiredReserve) {
             return false;
         }
 
@@ -114,11 +146,38 @@ public class Player {
     }
 
     /**
-     * Checks whether the player can afford the cheapest item.
+     * Reserves money for an essential item and its prerequisite purchase.
      *
-     * @return true if the player has less than the minimum required money
+     * @param itemName the essential item name
+     * @param amount the essential item's price
+     * @param prerequisiteName the item that must be bought first
+     * @param prerequisitePrice the prerequisite item's price
+     * @throws IllegalArgumentException if a name or amount is invalid
+     */
+    public void reserveFundsFor(
+            String itemName,
+            int amount,
+            String prerequisiteName,
+            int prerequisitePrice
+    ) {
+        if (itemName == null || itemName.isBlank() || amount < 0
+                || prerequisiteName == null || prerequisiteName.isBlank()
+                || prerequisitePrice < 0) {
+            throw new IllegalArgumentException("Invalid purchase reserve.");
+        }
+
+        reservedItem = itemName;
+        reservedAmount = amount;
+        prerequisiteItem = prerequisiteName;
+        prerequisiteAmount = prerequisitePrice;
+    }
+
+    /**
+     * Checks whether the player has run out of money.
+     *
+     * @return true if the player has no money left
      */
     public boolean isBroke() {
-        return money < MINIMUM_ITEM_PRICE;
+        return money < GameEconomy.CHEAPEST_ITEM_PRICE;
     }
 }

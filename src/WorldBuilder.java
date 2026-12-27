@@ -8,6 +8,10 @@ import java.util.List;
  */
 public class WorldBuilder {
 
+    private static final int TRAIN_TICKET_PRICE = 10;
+    private static final int MOBIB_PRICE = 15;
+    private static final int WAFFLE_ENERGY = 20;
+
     private final List<Item> startingItems = new ArrayList<>();
 
     private Location arrivalsHall;
@@ -111,7 +115,7 @@ public class WorldBuilder {
         baggageDesk.addExit("west", arrivalsHall);
 
         airportPlatform.addExit("north", arrivalsHall);
-        airportPlatform.addExit("south", brusselsCentral, "Brussels Central");
+        airportPlatform.addExit("south", brusselsCentral, "Train Ticket");
 
         brusselsCentral.addExit("north", communeOffice);
         brusselsCentral.addExit("east", bank);
@@ -123,8 +127,8 @@ public class WorldBuilder {
         nightShop.addExit("east", brusselsCentral);
 
         metroStation.addExit("north", brusselsCentral);
-        metroStation.addExit("east", studentFlat, "Metro");
-        metroStation.addExit("south", campus, "Metro");
+        metroStation.addExit("east", studentFlat, "MOBIB");
+        metroStation.addExit("south", campus, "MOBIB");
 
         studentFlat.addExit("west", metroStation);
 
@@ -153,10 +157,9 @@ public class WorldBuilder {
     private void createPeople() {
 
         // Items exchanged with officials
-        Item suitcase = new Pass(
+        Item suitcase = new Document(
                 "Suitcase",
-                "Your collected luggage.",
-                "Airport"
+                "Your collected luggage."
         );
 
         Item attestation = new Document(
@@ -230,25 +233,25 @@ public class WorldBuilder {
 
         Item waffle = new Consumable(
                 "Waffle",
-                "A Belgian waffle that restores 20 energy.",
-                20
+                "A Belgian waffle that restores " + WAFFLE_ENERGY + " energy.",
+                WAFFLE_ENERGY
         );
 
         // Sellers
         Seller airportTicketMachine = new Seller(
                 "Airport Ticket Machine",
-                "Buy a train ticket for €10.",
+                "Buy a train ticket for EUR " + TRAIN_TICKET_PRICE + ".",
                 "Airport Ticket Machine",
                 trainTicket,
-                10
+                TRAIN_TICKET_PRICE
         );
 
         Seller metroTicketMachine = new Seller(
                 "Metro Ticket Machine",
-                "Buy a MOBIB card for €15.",
+                "Buy a MOBIB card for EUR " + MOBIB_PRICE + ".",
                 "Metro Ticket Machine",
                 mobibCard,
-                15
+                MOBIB_PRICE
         );
 
         Seller shopOwner = new Seller(
@@ -256,7 +259,7 @@ public class WorldBuilder {
                 "I sell Belgian waffles.",
                 "Brussels Night Shop",
                 waffle,
-                4
+                GameEconomy.CHEAPEST_ITEM_PRICE
         );
 
         // Helper
@@ -333,6 +336,9 @@ public class WorldBuilder {
                 player.getInventory().add(item);
             }
         }
+
+        player.reserveFundsFor(
+                "MOBIB", MOBIB_PRICE, "Train Ticket", TRAIN_TICKET_PRICE);
     }
 
 

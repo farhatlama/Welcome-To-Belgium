@@ -69,4 +69,14 @@ public class Pass extends Item {
     public Pass copy() {
         return new Pass(getName(), getDescription(), access);
     }
+
+    /**
+     * Keeps access passes in the inventory so dropping one cannot block progress.
+     *
+     * @return false because access passes are required for travel
+     */
+    @Override
+    public boolean canDrop() {
+        return false;
+    }
 }

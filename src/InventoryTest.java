@@ -4,8 +4,8 @@ public class InventoryTest {
 
         Inventory inventory = new Inventory();
 
-        Item passport = new Item("Passport", "Travel document");
-        Item ticket = new Item("Ticket", "Train ticket");
+        Item passport = new Document("Passport", "Travel document");
+        Item ticket = new Pass("Ticket", "Train ticket", "Brussels Central");
 
         // Test 1: Empty inventory
         System.out.println("TEST 1: " + inventory.describe());

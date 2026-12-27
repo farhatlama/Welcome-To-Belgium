@@ -66,49 +66,53 @@ public class Location {
     /**
      * Adds an exit to another location without an item requirement.
      *
-     * @param dir the direction of the exit
-     * @param loc the destination location
+     * @param direction the direction of the exit
+     * @param destination the destination location
      */
-    public void addExit(String dir, Location loc) {
-        addExit(dir, loc, null);
+    public void addExit(String direction, Location destination) {
+        addExit(direction, destination, null);
     }
 
     /**
      * Adds an exit to another location with an optional item requirement.
      *
-     * @param dir the direction of the exit
-     * @param loc the destination location
+     * @param direction the direction of the exit
+     * @param destination the destination location
      * @param requiredItem the item required to use the exit
      */
-    public void addExit(String dir, Location loc, String requiredItem) {
+    public void addExit(
+            String direction,
+            Location destination,
+            String requiredItem
+    ) {
 
-        if (dir == null || dir.isBlank()) {
+        if (direction == null || direction.isBlank()) {
             throw new IllegalArgumentException("Direction cannot be empty.");
         }
 
-        if (loc == null) {
+        if (destination == null) {
             throw new IllegalArgumentException("Destination cannot be null.");
         }
 
         exits.put(
-                dir.toLowerCase(Locale.ROOT),
-                new Exit(loc, requiredItem)
+                direction.toLowerCase(Locale.ROOT),
+                new Exit(destination, requiredItem)
         );
     }
 
     /**
      * Returns the exit in the specified direction.
      *
-     * @param dir the direction to check
+     * @param direction the direction to check
      * @return the exit, or null if no exit exists
      */
-    public Exit getExit(String dir) {
+    public Exit getExit(String direction) {
 
-        if (dir == null || dir.isBlank()) {
+        if (direction == null || direction.isBlank()) {
             return null;
         }
 
-        return exits.get(dir.toLowerCase(Locale.ROOT));
+        return exits.get(direction.toLowerCase(Locale.ROOT));
     }
 
     /**
@@ -137,10 +141,10 @@ public class Location {
             return null;
         }
 
-        for (int i = 0; i < items.size(); i++) {
+        for (int index = 0; index < items.size(); index++) {
 
-            if (items.get(i).getName().equalsIgnoreCase(name)) {
-                return items.remove(i);
+            if (items.get(index).getName().equalsIgnoreCase(name)) {
+                return items.remove(index);
             }
         }
 

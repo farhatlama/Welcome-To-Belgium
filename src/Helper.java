@@ -4,6 +4,8 @@
  */
 public class Helper extends Person {
 
+    private static final int COFFEE_ENERGY_RESTORE = 15;
+
     /** Tracks whether the coffee has already been given. */
     private boolean given;
 
@@ -37,8 +39,9 @@ public class Helper extends Person {
         if (!given) {
             Consumable coffee = new Consumable(
                     "Coffee",
-                    "A free coffee that restores 15 energy.",
-                    15
+                    "A free coffee that restores "
+                            + COFFEE_ENERGY_RESTORE + " energy.",
+                    COFFEE_ENERGY_RESTORE
             );
 
             player.getInventory().add(coffee);

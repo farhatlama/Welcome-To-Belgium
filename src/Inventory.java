@@ -15,15 +15,15 @@ public class Inventory {
     /**
      * Adds an item to the inventory.
      *
-     * @param i the item to be added
+     * @param item the item to be added
      * @throws IllegalArgumentException if the item is null
      */
-    public void add(Item i) {
-        if (i == null) {
+    public void add(Item item) {
+        if (item == null) {
             throw new IllegalArgumentException("Cannot add a null item.");
         }
 
-        items.add(i);
+        items.add(item);
     }
 
     /**
@@ -59,8 +59,8 @@ public class Inventory {
             return false;
         }
 
-        for (Item i : items) {
-            if (i.getName().equalsIgnoreCase(name)) {
+        for (Item item : items) {
+            if (item.getName().equalsIgnoreCase(name)) {
                 return true;
             }
         }
@@ -87,8 +87,8 @@ public class Inventory {
 
         StringBuilder description = new StringBuilder("You have:");
 
-        for (Item i : items) {
-            description.append("\n- ").append(i.getName());
+        for (Item item : items) {
+            description.append("\n- ").append(item.getName());
         }
 
         return description.toString();
