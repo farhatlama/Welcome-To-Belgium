@@ -1,8 +1,7 @@
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -14,7 +13,7 @@ public class Location {
     private final String name;
     private final String description;
     private final String thought;
-    private final Map<String, Exit> exits;
+    private final Map<Direction, Exit> exits;
     private final List<Item> items;
     private final List<Person> people;
 
@@ -46,7 +45,7 @@ public class Location {
         this.description = description;
         this.thought = thought;
 
-        this.exits = new HashMap<>();
+        this.exits = new EnumMap<>(Direction.class);
         this.items = new ArrayList<>();
         this.people = new ArrayList<>();
     }
@@ -70,7 +69,12 @@ public class Location {
      * @param destination the destination location
      */
     public void addExit(String direction, Location destination) {
-        addExit(direction, destination, null);
+        addExit(parseDirection(direction), destination, null, null);
+    }
+
+    /** Adds an exit using the game's direction enum. */
+    public void addExit(Direction direction, Location destination) {
+        addExit(direction, destination, null, null);
     }
 
     /**
@@ -80,13 +84,29 @@ public class Location {
      * @param destination the destination location
      * @param requiredItem the item required to use the exit
      */
-    public void addExit(
-            String direction,
-            Location destination,
-            String requiredItem
-    ) {
+    public void addExit(String direction, Location destination, String requiredItem) {
+        addExit(parseDirection(direction), destination, requiredItem, null);
+    }
 
-        if (direction == null || direction.isBlank()) {
+    public void addExit(Direction direction, Location destination, String requiredItem) {
+        addExit(direction, destination, requiredItem, null);
+    }
+
+    /**
+     * Adds an exit to another location with an optional item requirement.
+     *
+     * @param direction the direction of the exit
+     * @param destination the destination location
+     * @param requiredItem the item required to use the exit, null if nothing is needed
+     * @param lineName the train or metro line, or null for walking exits
+     */
+    public void addExit(
+            Direction direction,
+            Location destination,
+            String requiredItem,
+            String lineName
+    ) {
+        if (direction == null) {
             throw new IllegalArgumentException("Direction cannot be empty.");
         }
 
@@ -95,8 +115,8 @@ public class Location {
         }
 
         exits.put(
-                direction.toLowerCase(Locale.ROOT),
-                new Exit(destination, requiredItem)
+                direction,
+                new Exit(destination, requiredItem, lineName)
         );
     }
 
@@ -107,12 +127,25 @@ public class Location {
      * @return the exit, or null if no exit exists
      */
     public Exit getExit(String direction) {
-
         if (direction == null || direction.isBlank()) {
             return null;
         }
+        return getExit(Direction.fromString(direction.trim()));
+    }
 
-        return exits.get(direction.toLowerCase(Locale.ROOT));
+    public Exit getExit(Direction direction) {
+        return direction == null ? null : exits.get(direction);
+    }
+
+    private Direction parseDirection(String direction) {
+        if (direction == null || direction.isBlank()) {
+            throw new IllegalArgumentException("Direction cannot be empty.");
+        }
+        Direction parsed = Direction.fromString(direction.trim());
+        if (parsed == null) {
+            throw new IllegalArgumentException("Unknown direction: " + direction);
+        }
+        return parsed;
     }
 
     /**
@@ -225,9 +258,9 @@ public class Location {
         if (exits.isEmpty()) {
             result.append("No exits available.\n");
         } else {
-            for (String direction : exits.keySet()) {
+            for (Direction direction : exits.keySet()) {
                 result.append("- ")
-                        .append(direction)
+                        .append(direction.name().toLowerCase())
                         .append("\n");
             }
         }

@@ -45,7 +45,7 @@ public class LocationTest {
 
         // TEST 9: Null direction
         System.out.println("\nTEST 9: " +
-                (airport.getExit(null) == null));
+                (airport.getExit((String) null) == null));
     }
 }
 

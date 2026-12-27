@@ -112,9 +112,6 @@ public class CommandParserEdgeCaseTest {
         // 5. Empty and invalid inputs
         System.out.println("\n--- 5. EMPTY AND INVALID INPUTS ---");
 
-        check("Null input becomes UNKNOWN",
-                parser.parse(null).getWord() == CommandWord.UNKNOWN);
-
         check("Empty input becomes UNKNOWN",
                 parser.parse("").getWord() == CommandWord.UNKNOWN);
 

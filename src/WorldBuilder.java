@@ -109,32 +109,42 @@ public class WorldBuilder {
      */
     private void connectLocations() {
 
-        arrivalsHall.addExit("east", baggageDesk);
-        arrivalsHall.addExit("south", airportPlatform, "Suitcase");
+        arrivalsHall.addExit(Direction.EAST, baggageDesk);
+        arrivalsHall.addExit(Direction.SOUTH, airportPlatform, "Suitcase");
 
-        baggageDesk.addExit("west", arrivalsHall);
+        baggageDesk.addExit(Direction.WEST, arrivalsHall);
 
-        airportPlatform.addExit("north", arrivalsHall);
-        airportPlatform.addExit("south", brusselsCentral, "Train Ticket");
+        airportPlatform.addExit(Direction.NORTH, arrivalsHall);
+        airportPlatform.addExit(
+                Direction.SOUTH, brusselsCentral,
+                "Train Ticket", "Train to Brussels");
 
-        brusselsCentral.addExit("north", communeOffice);
-        brusselsCentral.addExit("east", bank);
-        brusselsCentral.addExit("south", metroStation);
-        brusselsCentral.addExit("west", nightShop);
+        brusselsCentral.addExit(Direction.NORTH, communeOffice);
+        brusselsCentral.addExit(Direction.EAST, bank);
+        brusselsCentral.addExit(Direction.SOUTH, metroStation);
+        brusselsCentral.addExit(Direction.WEST, nightShop);
 
-        communeOffice.addExit("south", brusselsCentral);
-        bank.addExit("west", brusselsCentral);
-        nightShop.addExit("east", brusselsCentral);
+        communeOffice.addExit(Direction.SOUTH, brusselsCentral);
+        bank.addExit(Direction.WEST, brusselsCentral);
+        nightShop.addExit(Direction.EAST, brusselsCentral);
 
-        metroStation.addExit("north", brusselsCentral);
-        metroStation.addExit("east", studentFlat, "MOBIB");
-        metroStation.addExit("south", campus, "MOBIB");
+        metroStation.addExit(Direction.NORTH, brusselsCentral);
+        metroStation.addExit(
+                Direction.EAST, studentFlat,
+                "MOBIB", "Metro to the Student Flat");
+        metroStation.addExit(
+                Direction.SOUTH, campus,
+                "MOBIB", "Metro to the Campus");
 
-        studentFlat.addExit("west", metroStation);
+        studentFlat.addExit(Direction.WEST, metroStation);
 
-        campus.addExit("north", metroStation);
-        campus.addExit("east", lectureHall, "Residence Card");
+        campus.addExit(Direction.NORTH, metroStation);
+        campus.addExit(Direction.EAST, lectureHall, "Residence Card");
+
+
     }
+
+
 
     /**
      * Creates items and places them in their starting locations.
@@ -360,6 +370,7 @@ public class WorldBuilder {
         return lectureHall;
     }
 
+
     public Location getBaggageDesk() {
         return baggageDesk;
     }
@@ -396,4 +407,17 @@ public class WorldBuilder {
         return campus;
     }
 
+    /**
+     * Returns the train and metro exits to know which exists can go on strike
+     * @return the list of transport exits
+     */
+
+    public List<Exit> getTransportExits() {
+        List<Exit> transportExits = new ArrayList<>();
+        transportExits.add(airportPlatform.getExit(Direction.SOUTH));
+        transportExits.add(metroStation.getExit(Direction.EAST));
+        transportExits.add(metroStation.getExit(Direction.SOUTH));
+        return transportExits;
+    }
 }
+

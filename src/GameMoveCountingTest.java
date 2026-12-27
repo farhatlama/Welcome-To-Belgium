@@ -40,7 +40,7 @@ public class GameMoveCountingTest {
     }
 
     private static int getMoveCount(String output) {
-        Pattern pattern = Pattern.compile("Moves remaining:\\s*(\\d+)");
+        Pattern pattern = Pattern.compile("Moves:\\s*(\\d+)/(\\d+)");
         Matcher matcher = pattern.matcher(output);
 
         int lastCount = 0;
@@ -49,7 +49,7 @@ public class GameMoveCountingTest {
             lastCount = Integer.parseInt(matcher.group(1));
         }
 
-        return 50 - lastCount;
+        return lastCount;
     }
 
     private static void test(String description, String command,
@@ -80,7 +80,7 @@ public class GameMoveCountingTest {
         test("Unknown command does not cost a move", "something", 0);
 
         // Actions that should cost a move even when unsuccessful
-        test("Invalid GO costs a move", "go nowhere", 1);
+        test("Blocked GO costs a move", "go south", 1);
         test("TAKE missing item costs a move", "take banana", 1);
         test("DROP missing item costs a move", "drop banana", 1);
         test("TALK to missing person costs a move", "talk nobody", 1);

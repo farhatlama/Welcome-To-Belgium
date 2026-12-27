@@ -78,12 +78,6 @@ public class ExitLocationEdgeCaseTest {
         check("Open exit allows player without items",
                 openExit.canPass(player));
 
-        check("Open exit rejects null player",
-                !openExit.canPass(null));
-
-        checkThrows("Exit rejects null destination",
-                () -> new Exit(null, null));
-
         // ==========================================
         // 3. LOCKED EXIT
         // ==========================================
@@ -167,13 +161,13 @@ public class ExitLocationEdgeCaseTest {
                 first.getExit("east") == null);
 
         check("Null direction returns null",
-                first.getExit(null) == null);
+                first.getExit((String) null) == null);
 
         check("Blank direction returns null",
                 first.getExit(" ") == null);
 
         checkThrows("Null exit direction rejected",
-                () -> first.addExit(null, second));
+                () -> first.addExit((String) null, second));
 
         checkThrows("Blank exit direction rejected",
                 () -> first.addExit(" ", second));

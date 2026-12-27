@@ -1,31 +1,28 @@
-
 /**
- * Parses commands entered by the player.
+turns the line the player typed into a command
+
+@author Lama Farhat
  */
 public class CommandParser {
 
     /**
-     * Separates the command word from its target.
-     *
-     * @param userinput the player's input
-     * @return the parsed command
+    splits the player's input into command word and a target
+    extra spaces or upper and lower case don't matter
+
+    @param userinput -> the line the user typed in
+    @return the command, with UNKNOWN as its word if the first word is not a known command
      */
+
     public Command parse(String userinput) {
 
-        if (userinput == null || userinput.isBlank()) {
-            return new Command(CommandWord.UNKNOWN, null);
-        }
-
         String[] words = userinput.trim().split("\\s+", 2);
+        // now its divided into command and target
 
         CommandWord word = CommandWord.fromString(words[0]);
-
         String target = null;
-
-        if (words.length > 1) {
-            target = words[1].trim().replaceAll("\\s+", " ");
+        if(words.length >1){
+            target = words[1].replaceAll("\\s+", " ");
         }
-
         return new Command(word, target);
     }
 }
