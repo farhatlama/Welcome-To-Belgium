@@ -23,17 +23,17 @@ public class LocationTest {
         System.out.println("\nTEST 4: " + airport.removeItem("Laptop"));
 
         // TEST 5: Add normal exit
-        airport.addExit("North", station);
+        airport.addExit(Direction.NORTH, station);
         System.out.println("\nTEST 5: " +
-                (airport.getExit("north") != null));
+                (airport.getExit(Direction.NORTH) != null));
 
-        // TEST 6: Direction with spaces and different case
+        // TEST 6: Direction enum lookup
         System.out.println("\nTEST 6: " +
-                (airport.getExit(" NORTH ") != null));
+                (airport.getExit(Direction.NORTH) != null));
 
         // TEST 7: Missing direction
         System.out.println("\nTEST 7: " +
-                (airport.getExit("south") == null));
+                (airport.getExit(Direction.SOUTH) == null));
 
         // TEST 8: Null item
         try {
@@ -45,7 +45,7 @@ public class LocationTest {
 
         // TEST 9: Null direction
         System.out.println("\nTEST 9: " +
-                (airport.getExit((String) null) == null));
+                (airport.getExit(null) == null));
     }
 }
 

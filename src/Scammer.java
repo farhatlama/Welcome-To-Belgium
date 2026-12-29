@@ -50,7 +50,12 @@ public class Scammer extends Person {
                     + "You have been scammed.";
         }
 
-        return getName() + ": You don't even have "
-                + SCAM_AMOUNT + " euros!";
+        if (player.getMoney() < SCAM_AMOUNT) {
+            return getName() + ": You don't even have "
+                    + SCAM_AMOUNT + " euros!";
+        }
+
+        return getName() + ": You need to keep money for your "
+                + player.getReservedItemName() + ".";
     }
 }

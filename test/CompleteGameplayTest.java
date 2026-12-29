@@ -23,16 +23,17 @@ public class CompleteGameplayTest {
         return null;
     }
 
-    private static boolean move(Player player, String direction) {
+    private static boolean move(Player player, Direction direction) {
         Exit exit = player.getLocation().getExit(direction);
 
         if (exit == null) {
-            System.out.println("Cannot move " + direction + ": no exit.");
+            System.out.println("Cannot move " + direction.name().toLowerCase()
+                    + ": no exit.");
             return false;
         }
 
         if (!exit.canPass(player)) {
-            System.out.println("Cannot move " + direction
+            System.out.println("Cannot move " + direction.name().toLowerCase()
                     + ": required item is " + exit.getRequiredItem());
             return false;
         }
@@ -40,7 +41,7 @@ public class CompleteGameplayTest {
         player.setLocation(exit.getDestination());
         player.changeEnergy(-3);
 
-        System.out.println("Moved " + direction + " to "
+        System.out.println("Moved " + direction.name().toLowerCase() + " to "
                 + player.getLocation().getName());
 
         return true;
@@ -95,7 +96,7 @@ public class CompleteGameplayTest {
         // 1. Collect Suitcase
         System.out.println("\n--- 1. COLLECT SUITCASE ---");
 
-        if (!move(player, "east")) {
+        if (!move(player, Direction.EAST)) {
             finish();
             return;
         }
@@ -117,7 +118,7 @@ public class CompleteGameplayTest {
         // 2. Buy Train Ticket
         System.out.println("\n--- 2. BUY TRAIN TICKET ---");
 
-        if (!move(player, "west") || !move(player, "south")) {
+        if (!move(player, Direction.WEST) || !move(player, Direction.SOUTH)) {
             finish();
             return;
         }
@@ -142,7 +143,7 @@ public class CompleteGameplayTest {
         // 3. Buy MOBIB
         System.out.println("\n--- 3. BUY MOBIB ---");
 
-        if (!move(player, "south") || !move(player, "south")) {
+        if (!move(player, Direction.SOUTH) || !move(player, Direction.SOUTH)) {
             finish();
             return;
         }
@@ -167,7 +168,7 @@ public class CompleteGameplayTest {
         // 4. Get Attestation
         System.out.println("\n--- 4. GET ATTESTATION ---");
 
-        if (!move(player, "south")) {
+        if (!move(player, Direction.SOUTH)) {
             finish();
             return;
         }
@@ -192,9 +193,9 @@ public class CompleteGameplayTest {
         // 5. Get Bank Card
         System.out.println("\n--- 5. GET BANK CARD ---");
 
-        if (!move(player, "north")
-                || !move(player, "north")
-                || !move(player, "east")) {
+        if (!move(player, Direction.NORTH)
+                || !move(player, Direction.NORTH)
+                || !move(player, Direction.EAST)) {
             finish();
             return;
         }
@@ -216,9 +217,9 @@ public class CompleteGameplayTest {
         // 6. Get Rental Contract
         System.out.println("\n--- 6. GET RENTAL CONTRACT ---");
 
-        if (!move(player, "west")
-                || !move(player, "south")
-                || !move(player, "east")) {
+        if (!move(player, Direction.WEST)
+                || !move(player, Direction.SOUTH)
+                || !move(player, Direction.EAST)) {
             finish();
             return;
         }
@@ -241,9 +242,9 @@ public class CompleteGameplayTest {
         // 7. Get Residence Card
         System.out.println("\n--- 7. GET RESIDENCE CARD ---");
 
-        if (!move(player, "west")
-                || !move(player, "north")
-                || !move(player, "north")) {
+        if (!move(player, Direction.WEST)
+                || !move(player, Direction.NORTH)
+                || !move(player, Direction.NORTH)) {
             finish();
             return;
         }
@@ -268,10 +269,10 @@ public class CompleteGameplayTest {
         // 8. Reach Lecture Hall
         System.out.println("\n--- 8. REACH LECTURE HALL ---");
 
-        if (!move(player, "south")
-                || !move(player, "south")
-                || !move(player, "south")
-                || !move(player, "east")) {
+        if (!move(player, Direction.SOUTH)
+                || !move(player, Direction.SOUTH)
+                || !move(player, Direction.SOUTH)
+                || !move(player, Direction.EAST)) {
             finish();
             return;
         }

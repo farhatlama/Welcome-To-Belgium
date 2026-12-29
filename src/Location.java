@@ -68,11 +68,6 @@ public class Location {
      * @param direction the direction of the exit
      * @param destination the destination location
      */
-    public void addExit(String direction, Location destination) {
-        addExit(parseDirection(direction), destination, null, null);
-    }
-
-    /** Adds an exit using the game's direction enum. */
     public void addExit(Direction direction, Location destination) {
         addExit(direction, destination, null, null);
     }
@@ -84,10 +79,6 @@ public class Location {
      * @param destination the destination location
      * @param requiredItem the item required to use the exit
      */
-    public void addExit(String direction, Location destination, String requiredItem) {
-        addExit(parseDirection(direction), destination, requiredItem, null);
-    }
-
     public void addExit(Direction direction, Location destination, String requiredItem) {
         addExit(direction, destination, requiredItem, null);
     }
@@ -126,26 +117,8 @@ public class Location {
      * @param direction the direction to check
      * @return the exit, or null if no exit exists
      */
-    public Exit getExit(String direction) {
-        if (direction == null || direction.isBlank()) {
-            return null;
-        }
-        return getExit(Direction.fromString(direction.trim()));
-    }
-
     public Exit getExit(Direction direction) {
         return direction == null ? null : exits.get(direction);
-    }
-
-    private Direction parseDirection(String direction) {
-        if (direction == null || direction.isBlank()) {
-            throw new IllegalArgumentException("Direction cannot be empty.");
-        }
-        Direction parsed = Direction.fromString(direction.trim());
-        if (parsed == null) {
-            throw new IllegalArgumentException("Unknown direction: " + direction);
-        }
-        return parsed;
     }
 
     /**

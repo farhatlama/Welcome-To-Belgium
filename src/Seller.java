@@ -91,6 +91,15 @@ public class Seller extends Person {
             return getName() + ": You already have " + stock.getName() + ".";
         }
 
+        if (player.getMoney() < price) {
+            return getName() + ": You don't have enough money.";
+        }
+
+        if (player.mustKeepReservedFunds(price, stock.getName())) {
+            return getName() + ": You need to keep money for your "
+                    + player.getReservedItemName() + ".";
+        }
+
         if (!player.spendFor(price, stock.getName())) {
             return getName() + ": You don't have enough money.";
         }

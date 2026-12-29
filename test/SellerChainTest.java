@@ -105,6 +105,22 @@ public class SellerChainTest {
         check("No second Waffle received",
                 countItem(player, "Waffle") == 1);
 
+        WorldBuilder reserveWorld = new WorldBuilder();
+        Player reservePlayer = new Player(reserveWorld.getStartLocation());
+        reserveWorld.giveStartingItems(reservePlayer);
+        Seller reserveTrainSeller = findSeller(
+                reserveWorld.getAirportPlatform(), "Airport Ticket Machine");
+        Seller reserveWaffleSeller = findSeller(
+                reserveWorld.getNightShop(), "Shop Owner");
+
+        reserveTrainSeller.buy(reservePlayer);
+        reservePlayer.spend(74);
+        String reserveMessage = reserveWaffleSeller.buy(reservePlayer);
+        check("Affordable waffle explains the MOBIB reserve",
+                reserveMessage.contains("keep money for your MOBIB"));
+        check("Reserve-blocked purchase leaves money unchanged",
+                reservePlayer.getMoney() == 16);
+
         // Final inventory
         System.out.println("\n=== FINAL INVENTORY ===");
         System.out.println(player.getInventory().describe());

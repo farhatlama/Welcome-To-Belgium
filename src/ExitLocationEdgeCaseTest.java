@@ -139,41 +139,32 @@ public class ExitLocationEdgeCaseTest {
         Location first = new Location("First", "First location.");
         Location second = new Location("Second", "Second location.");
 
-        first.addExit("NORTH", second);
+        first.addExit(Direction.NORTH, second);
 
-        check("Exit can be retrieved using lowercase",
-                first.getExit("north") != null);
-
-        check("Exit can be retrieved using uppercase",
-                first.getExit("NORTH") != null);
+        check("Exit can be retrieved by direction",
+                first.getExit(Direction.NORTH) != null);
 
         check("Exit destination is correct",
-                first.getExit("north").getDestination() == second);
+                first.getExit(Direction.NORTH).getDestination() == second);
 
-        first.addExit("south", second, "Passport");
+        first.addExit(Direction.SOUTH, second, "Passport");
 
         check("Exit with requirement is added",
-                first.getExit("south") != null
-                        && first.getExit("south")
+                first.getExit(Direction.SOUTH) != null
+                        && first.getExit(Direction.SOUTH)
                         .getRequiredItem().equals("Passport"));
 
         check("Missing exit returns null",
-                first.getExit("east") == null);
+                first.getExit(Direction.EAST) == null);
 
         check("Null direction returns null",
-                first.getExit((String) null) == null);
-
-        check("Blank direction returns null",
-                first.getExit(" ") == null);
+                first.getExit(null) == null);
 
         checkThrows("Null exit direction rejected",
-                () -> first.addExit((String) null, second));
-
-        checkThrows("Blank exit direction rejected",
-                () -> first.addExit(" ", second));
+                () -> first.addExit((Direction) null, second));
 
         checkThrows("Null exit destination rejected",
-                () -> first.addExit("west", null));
+                () -> first.addExit(Direction.WEST, null));
 
         // ==========================================
         // 6. ADDING AND REMOVING ITEMS
@@ -295,7 +286,7 @@ public class ExitLocationEdgeCaseTest {
         described.addPerson(
                 new Helper("Student", "A helpful student."));
 
-        described.addExit("north", station);
+        described.addExit(Direction.NORTH, station);
 
         String description = described.describe();
 

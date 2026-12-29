@@ -221,7 +221,7 @@ public class WorldBuilderInteractionTest {
         Player exitTestPlayer = new Player(testWorld.getStartLocation());
 
         // Test Suitcase requirement
-        Exit suitcaseExit = testWorld.getStartLocation().getExit("south");
+        Exit suitcaseExit = testWorld.getStartLocation().getExit(Direction.SOUTH);
 
         System.out.println("\n1. Arrivals Hall south exit:");
         System.out.println("Without Suitcase: "
@@ -235,7 +235,7 @@ public class WorldBuilderInteractionTest {
                 + suitcaseExit.canPass(exitTestPlayer));
 
         // Test Train Ticket requirement
-        Exit trainExit = testWorld.getAirportPlatform().getExit("south");
+        Exit trainExit = testWorld.getAirportPlatform().getExit(Direction.SOUTH);
 
         System.out.println("\n2. Airport Platform south exit:");
         System.out.println("Without Train Ticket: "
@@ -249,7 +249,7 @@ public class WorldBuilderInteractionTest {
                 + trainExit.canPass(exitTestPlayer));
 
         // Test MOBIB requirement
-        Exit metroExit = testWorld.getMetroStation().getExit("east");
+        Exit metroExit = testWorld.getMetroStation().getExit(Direction.EAST);
 
         System.out.println("\n3. Metro Station east exit:");
         System.out.println("Without MOBIB: "
@@ -263,7 +263,7 @@ public class WorldBuilderInteractionTest {
                 + metroExit.canPass(exitTestPlayer));
 
         // Test Residence Card requirement
-        Exit lectureExit = testWorld.getCampus().getExit("east");
+        Exit lectureExit = testWorld.getCampus().getExit(Direction.EAST);
 
         System.out.println("\n4. Campus east exit:");
         System.out.println("Without Residence Card: "

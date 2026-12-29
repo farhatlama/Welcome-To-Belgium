@@ -123,26 +123,57 @@ public class Player {
             return false;
         }
 
-        int remaining = money - amount;
-        int requiredReserve = 0;
-        if (reservedItem != null && !inventory.has(reservedItem)
-                && !reservedItem.equalsIgnoreCase(purchasedItemName == null
-                ? "" : purchasedItemName.trim())) {
-            requiredReserve = reservedAmount;
-            if (prerequisiteItem != null
-                    && !inventory.has(prerequisiteItem)
-                    && !prerequisiteItem.equalsIgnoreCase(
-                    purchasedItemName == null
-                            ? "" : purchasedItemName.trim())) {
-                requiredReserve += prerequisiteAmount;
-            }
-        }
-        if (remaining < requiredReserve) {
+        if (mustKeepReservedFunds(amount, purchasedItemName)) {
             return false;
         }
 
         money -= amount;
         return true;
+    }
+
+    /**
+     * Checks whether a purchase would spend money reserved for travel.
+     *
+     * @param amount the amount to spend
+     * @param purchasedItemName the item being purchased, or null
+     * @return true if the amount is affordable but spending it would break the reserve
+     */
+    public boolean mustKeepReservedFunds(
+            int amount,
+            String purchasedItemName
+    ) {
+        if (amount < 0 || amount > money) {
+            return false;
+        }
+
+        String purchaseName = purchasedItemName == null
+                ? null : purchasedItemName.trim();
+        if (reservedItem == null || inventory.has(reservedItem)
+                || sameName(purchaseName, reservedItem)) {
+            return false;
+        }
+
+        int requiredReserve = reservedAmount;
+        if (prerequisiteItem != null && !inventory.has(prerequisiteItem)
+                && !sameName(purchaseName, prerequisiteItem)) {
+            requiredReserve += prerequisiteAmount;
+        }
+
+        return money - amount < requiredReserve;
+    }
+
+    private boolean sameName(String first, String second) {
+        return first != null && second != null
+                && first.equalsIgnoreCase(second);
+    }
+
+    /**
+     * Returns the item whose purchase is funded by the reserve.
+     *
+     * @return the reserved item name, or null if no reserve has been set
+     */
+    public String getReservedItemName() {
+        return reservedItem;
     }
 
     /**

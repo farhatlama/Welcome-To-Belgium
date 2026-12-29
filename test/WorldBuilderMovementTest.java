@@ -12,7 +12,7 @@ public class WorldBuilderMovementTest {
         // Test 1: Arrivals Hall to Airport Platform
         System.out.println("\n--- Test 1: Suitcase requirement ---");
 
-        Exit airportExit = player.getLocation().getExit("south");
+        Exit airportExit = player.getLocation().getExit(Direction.SOUTH);
 
         System.out.println("Without Suitcase: " + airportExit.canPass(player));
 
@@ -32,7 +32,7 @@ public class WorldBuilderMovementTest {
         // Test 2: Airport Platform to Brussels Central
         System.out.println("\n--- Test 2: Train Ticket requirement ---");
 
-        Exit trainExit = player.getLocation().getExit("south");
+        Exit trainExit = player.getLocation().getExit(Direction.SOUTH);
 
         System.out.println("Without Train Ticket: " + trainExit.canPass(player));
 
@@ -52,7 +52,7 @@ public class WorldBuilderMovementTest {
         // Test 3: Brussels Central to Metro Station
         System.out.println("\n--- Test 3: Walking to Metro Station ---");
 
-        Exit centralExit = player.getLocation().getExit("south");
+        Exit centralExit = player.getLocation().getExit(Direction.SOUTH);
 
         if (centralExit.canPass(player)) {
             player.setLocation(centralExit.getDestination());
@@ -64,7 +64,7 @@ public class WorldBuilderMovementTest {
         // Test 4: Metro Station to Campus
         System.out.println("\n--- Test 4: MOBIB requirement ---");
 
-        Exit campusExit = player.getLocation().getExit("south");
+        Exit campusExit = player.getLocation().getExit(Direction.SOUTH);
 
         System.out.println("Without MOBIB: " + campusExit.canPass(player));
 
@@ -84,7 +84,7 @@ public class WorldBuilderMovementTest {
         // Test 5: Campus to Lecture Hall
         System.out.println("\n--- Test 5: Residence Card requirement ---");
 
-        Exit lectureExit = player.getLocation().getExit("east");
+        Exit lectureExit = player.getLocation().getExit(Direction.EAST);
 
         System.out.println("Without Residence Card: "
                 + lectureExit.canPass(player));
