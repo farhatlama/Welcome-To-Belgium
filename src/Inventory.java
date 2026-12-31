@@ -12,6 +12,10 @@ public class Inventory {
      */
     private final List<Item> items = new ArrayList<>();
 
+    /** Creates an empty inventory. */
+    public Inventory() {
+    }
+
     /**
      * Adds an item to the inventory.
      *

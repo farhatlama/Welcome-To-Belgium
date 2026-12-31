@@ -4,6 +4,7 @@
  */
 public class Helper extends Person {
 
+    /** Energy restored by the coffee offered by the helper. */
     private static final int COFFEE_ENERGY_RESTORE = 15;
 
     /** Tracks whether the coffee has already been given. */

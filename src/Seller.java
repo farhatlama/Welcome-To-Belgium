@@ -4,10 +4,23 @@
  */
 public class Seller extends Person {
 
+    /** Name of the shop shown in the seller's greeting. */
     private final String shopName;
+
+    /** Item sold by this seller, or null when the seller only greets players. */
     private final Item stock;
+
+    /** Price of the stocked item in euros. */
     private final int price;
 
+    /**
+     * Creates a seller who has no item for sale.
+     *
+     * @param name the seller's name
+     * @param description the seller's greeting or description
+     * @param shopName the nonblank shop name
+     * @throws IllegalArgumentException if the shop name is null or blank
+     */
     public Seller(String name, String description, String shopName) {
         super(name, description);
 
@@ -20,6 +33,17 @@ public class Seller extends Person {
         this.price = 0;
     }
 
+    /**
+     * Creates a seller with one item available for purchase.
+     *
+     * @param name the seller's name
+     * @param description the seller's greeting or description
+     * @param shopName the nonblank shop name
+     * @param stock the item sold by this seller
+     * @param price the nonnegative price in euros
+     * @throws IllegalArgumentException if the shop name is blank, stock is null,
+     *         or the price is negative
+     */
     public Seller(String name, String description, String shopName,
                   Item stock, int price) {
         super(name, description);
@@ -39,6 +63,11 @@ public class Seller extends Person {
         this.price = price;
     }
 
+    /**
+     * Returns the name of this seller's shop.
+     *
+     * @return the shop name
+     */
     public String getShopName() {
         return shopName;
     }

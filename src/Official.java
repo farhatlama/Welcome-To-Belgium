@@ -4,7 +4,10 @@
  */
 public class Official extends Person {
 
+    /** Item required for the document exchange, or null without an exchange. */
     private final String requiredItem;
+
+    /** Item awarded when the required item is provided, or null without an exchange. */
     private final Item reward;
 
     /**

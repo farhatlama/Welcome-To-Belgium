@@ -1,5 +1,12 @@
 
+/**
+ * Exercises player progression from arrival through reaching the lecture hall.
+ */
 public class CompleteGameplayTest {
+
+    /** Creates a runner for this test class. */
+    public CompleteGameplayTest() {
+    }
 
     private static int passed = 0;
     private static int failed = 0;
@@ -73,6 +80,11 @@ public class CompleteGameplayTest {
         }
     }
 
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         System.out.println("==================================");

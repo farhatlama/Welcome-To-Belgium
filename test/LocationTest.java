@@ -1,6 +1,18 @@
 
+/**
+ * Exercises location contents and direction-based exits.
+ */
 public class LocationTest {
 
+    /** Creates a runner for this test class. */
+    public LocationTest() {
+    }
+
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         Location airport = new Location("Airport", "International airport");

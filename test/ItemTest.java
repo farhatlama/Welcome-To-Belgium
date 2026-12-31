@@ -1,6 +1,18 @@
 
+/**
+ * Exercises item behavior and shared item properties.
+ */
 public class ItemTest {
 
+    /** Creates a runner for this test class. */
+    public ItemTest() {
+    }
+
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         // TEST 1: Create an item

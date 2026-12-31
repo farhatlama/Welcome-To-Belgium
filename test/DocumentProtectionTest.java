@@ -1,6 +1,18 @@
 
+/**
+ * Checks that required documents cannot be dropped.
+ */
 public class DocumentProtectionTest {
 
+    /** Creates a runner for this test class. */
+    public DocumentProtectionTest() {
+    }
+
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         System.out.println("=== DOCUMENT PROTECTION TEST ===");

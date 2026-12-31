@@ -8,22 +8,49 @@ import java.util.List;
  */
 public class WorldBuilder {
 
+    /** Train ticket price in euros. */
     private static final int TRAIN_TICKET_PRICE = 10;
+
+    /** MOBIB card price in euros. */
     private static final int MOBIB_PRICE = 15;
+
+    /** Energy restored by a waffle. */
     private static final int WAFFLE_ENERGY = 20;
 
+    /** Items added to a new player's inventory. */
     private final List<Item> startingItems = new ArrayList<>();
 
+    /** Player's starting location. */
     private Location arrivalsHall;
+
+    /** Location where the player exchanges a passport for a suitcase. */
     private Location baggageDesk;
+
+    /** Airport train platform. */
     private Location airportPlatform;
+
+    /** Central station connecting the airport, metro, bank, and shop. */
     private Location brusselsCentral;
+
+    /** Office where the player obtains a residence card. */
     private Location communeOffice;
+
+    /** Location where the player obtains a bank card. */
     private Location bank;
+
+    /** Shop where the player can buy waffles. */
     private Location nightShop;
+
+    /** Location where the player buys a MOBIB card. */
     private Location metroStation;
+
+    /** Location where the player obtains a rental contract. */
     private Location studentFlat;
+
+    /** University campus leading to the lecture hall. */
     private Location campus;
+
+    /** Goal location the player must reach to complete the game. */
     private Location lectureHall;
 
     /**
@@ -371,38 +398,83 @@ public class WorldBuilder {
     }
 
 
+    /**
+     * Returns the baggage desk location.
+     *
+     * @return the baggage desk
+     */
     public Location getBaggageDesk() {
         return baggageDesk;
     }
 
+    /**
+     * Returns the airport platform location.
+     *
+     * @return the airport platform
+     */
     public Location getAirportPlatform() {
         return airportPlatform;
     }
 
+    /**
+     * Returns the central Brussels train station.
+     *
+     * @return Brussels Central
+     */
     public Location getBrusselsCentral() {
         return brusselsCentral;
     }
 
+    /**
+     * Returns the commune office location.
+     *
+     * @return the commune office
+     */
     public Location getCommuneOffice() {
         return communeOffice;
     }
 
+    /**
+     * Returns the bank location.
+     *
+     * @return the bank
+     */
     public Location getBank() {
         return bank;
     }
 
+    /**
+     * Returns the night shop location.
+     *
+     * @return the night shop
+     */
     public Location getNightShop() {
         return nightShop;
     }
 
+    /**
+     * Returns the metro station location.
+     *
+     * @return the metro station
+     */
     public Location getMetroStation() {
         return metroStation;
     }
 
+    /**
+     * Returns the student flat location.
+     *
+     * @return the student flat
+     */
     public Location getStudentFlat() {
         return studentFlat;
     }
 
+    /**
+     * Returns the campus location.
+     *
+     * @return the campus
+     */
     public Location getCampus() {
         return campus;
     }

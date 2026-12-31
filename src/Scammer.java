@@ -7,7 +7,10 @@ public class Scammer extends Person {
     /** Amount of money requested by the scammer. */
     private static final int SCAM_AMOUNT = 50;
 
+    /** Whether the scammer has already made the offer. */
     private boolean offered;
+
+    /** Whether the player has already paid the scammer. */
     private boolean scammed;
 
     /**

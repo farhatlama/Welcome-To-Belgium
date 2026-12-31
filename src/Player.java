@@ -23,10 +23,16 @@ public class Player {
     /** The player's current energy. */
     private int energy = MAX_ENERGY;
 
-    /** Essential item and preceding purchase kept affordable. */
+    /** Essential item kept affordable by the travel reserve. */
     private String reservedItem;
+
+    /** Amount of money reserved for the essential item. */
     private int reservedAmount;
+
+    /** Item that must be purchased before the reserved item. */
     private String prerequisiteItem;
+
+    /** Amount reserved for the prerequisite item. */
     private int prerequisiteAmount;
 
     /**

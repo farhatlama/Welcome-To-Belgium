@@ -1,5 +1,17 @@
+/**
+ * Exercises adding, finding, describing, and removing inventory items.
+ */
 public class InventoryTest {
 
+    /** Creates a runner for this test class. */
+    public InventoryTest() {
+    }
+
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         Inventory inventory = new Inventory();

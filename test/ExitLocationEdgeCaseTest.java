@@ -1,5 +1,12 @@
 
+/**
+ * Checks exit and location validation, access, and collection behavior.
+ */
 public class ExitLocationEdgeCaseTest {
+
+    /** Creates a runner for this test class. */
+    public ExitLocationEdgeCaseTest() {
+    }
 
     private static int passed = 0;
     private static int failed = 0;
@@ -26,6 +33,11 @@ public class ExitLocationEdgeCaseTest {
         }
     }
 
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         System.out.println("==================================");

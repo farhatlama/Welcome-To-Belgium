@@ -1,6 +1,18 @@
 
+/**
+ * Checks movement and item requirements across the built world.
+ */
 public class WorldBuilderMovementTest {
 
+    /** Creates a runner for this test class. */
+    public WorldBuilderMovementTest() {
+    }
+
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         WorldBuilder world = new WorldBuilder();

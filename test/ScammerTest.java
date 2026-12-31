@@ -1,5 +1,18 @@
 
+/**
+ * Checks scammer interactions and reserve-related messages.
+ */
 public class ScammerTest {
+
+    /** Creates a runner for this test class. */
+    public ScammerTest() {
+    }
+
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         Location location = new Location(

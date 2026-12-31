@@ -1,5 +1,12 @@
 
+/**
+ * Exercises command parsing for case, whitespace, targets, and invalid input.
+ */
 public class CommandParserEdgeCaseTest {
+
+    /** Creates a runner for this test class. */
+    public CommandParserEdgeCaseTest() {
+    }
 
     private static int passed = 0;
     private static int failed = 0;
@@ -14,6 +21,11 @@ public class CommandParserEdgeCaseTest {
         }
     }
 
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         System.out.println("==================================");

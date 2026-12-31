@@ -1,6 +1,18 @@
 
+/**
+ * Checks interactions with the locations and people created by the world builder.
+ */
 public class WorldBuilderInteractionTest {
 
+    /** Creates a runner for this test class. */
+    public WorldBuilderInteractionTest() {
+    }
+
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         WorldBuilder world = new WorldBuilder();

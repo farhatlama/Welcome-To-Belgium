@@ -10,11 +10,22 @@ import java.util.Map;
  */
 public class Location {
 
+    /** Name displayed when the player enters this location. */
     private final String name;
+
+    /** Description displayed to the player. */
     private final String description;
+
+    /** Thought displayed when the player uses the think command here. */
     private final String thought;
+
+    /** Exits available from this location, indexed by direction. */
     private final Map<Direction, Exit> exits;
+
+    /** Items currently placed in this location. */
     private final List<Item> items;
+
+    /** People currently present in this location. */
     private final List<Person> people;
 
     /**
@@ -27,6 +38,14 @@ public class Location {
         this(name, description, "I wonder what happens next...");
     }
 
+    /**
+     * Creates a location with a name, description, and player thought.
+     *
+     * @param name the nonblank location name
+     * @param description the nonblank location description
+     * @param thought the nonblank thought shown by the think command
+     * @throws IllegalArgumentException if any value is null or blank
+     */
     public Location(String name, String description, String thought) {
 
         if (name == null || name.isBlank()) {
@@ -58,6 +77,12 @@ public class Location {
     public String getName() {
         return name;
     }
+
+    /**
+     * Returns the thought associated with this location.
+     *
+     * @return the location thought
+     */
     public String getThought() {
         return thought;
     }

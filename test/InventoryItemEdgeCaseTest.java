@@ -1,5 +1,12 @@
 
+/**
+ * Exercises inventory and item edge cases, including lookup and copy behavior.
+ */
 public class InventoryItemEdgeCaseTest {
+
+    /** Creates a runner for this test class. */
+    public InventoryItemEdgeCaseTest() {
+    }
 
     private static int passed = 0;
     private static int failed = 0;
@@ -26,6 +33,11 @@ public class InventoryItemEdgeCaseTest {
         }
     }
 
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         System.out.println("==================================");

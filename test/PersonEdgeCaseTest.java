@@ -1,5 +1,12 @@
 
+/**
+ * Checks official, helper, and scammer interactions and edge cases.
+ */
 public class PersonEdgeCaseTest {
+
+    /** Creates a runner for this test class. */
+    public PersonEdgeCaseTest() {
+    }
 
     private static int passed = 0;
     private static int failed = 0;
@@ -33,6 +40,11 @@ public class PersonEdgeCaseTest {
                 .count();
     }
 
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         System.out.println("==================================");

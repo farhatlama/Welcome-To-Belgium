@@ -1,5 +1,12 @@
 
+/**
+ * Checks train ticket, MOBIB, and waffle purchases with travel reserves.
+ */
 public class SellerChainTest {
+
+    /** Creates a runner for this test class. */
+    public SellerChainTest() {
+    }
 
     private static int passed = 0;
     private static int failed = 0;
@@ -31,6 +38,11 @@ public class SellerChainTest {
                 .count();
     }
 
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     */
     public static void main(String[] args) {
 
         WorldBuilder world = new WorldBuilder();

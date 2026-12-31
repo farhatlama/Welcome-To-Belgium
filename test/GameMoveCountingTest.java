@@ -6,7 +6,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Checks move counting for free, failed, and successful game commands.
+ */
 public class GameMoveCountingTest {
+
+    /** Creates a runner for this test class. */
+    public GameMoveCountingTest() {
+    }
 
     private static int passed = 0;
     private static int failed = 0;
@@ -69,6 +76,12 @@ public class GameMoveCountingTest {
         }
     }
 
+    /**
+     * Runs the checks described by this test class.
+     *
+     * @param args unused command-line arguments
+     * @throws Exception if a simulated game command cannot be executed
+     */
     public static void main(String[] args) throws Exception {
 
         System.out.println("===== GAME MOVE COUNTING TESTS =====");
